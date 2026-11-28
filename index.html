@@ -25,6 +25,7 @@
     --secret-soft: #f0e6d4;
     --card: rgba(244, 241, 236, 0.7);
     --card-line: rgba(213, 208, 200, 0.55);
+    --ice: #eaf6ff;
     --shadow: 0 4px 20px rgba(60, 60, 80, 0.06);
   }
 
@@ -42,11 +43,25 @@
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
+    overflow-x: hidden;
   }
+  body.snow-hover { cursor: pointer; }
 
   @media (max-width: 768px) {
     body { background-attachment: scroll; }
   }
+
+  /* ===== СНЕГ: два слоя — за игрой и перед игрой ===== */
+  #snowBack, #snowFront {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: block;
+  }
+  #snowBack { z-index: 0; }
+  #snowFront { z-index: 60; }
 
   ::-webkit-scrollbar { width: 12px; height: 12px; }
   ::-webkit-scrollbar-track { background: rgba(244, 241, 236, 0.35); }
@@ -250,7 +265,6 @@
   .shape.done { opacity: 0.25; cursor: default; pointer-events: none; }
   .shape-text { pointer-events: none; user-select: none; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 
-  /* ===== ФОТО-ДОСКИ: zvez.png и mix.png + кликабельные цифры ===== */
   .photo-board {
     max-width: 760px;
     aspect-ratio: 1024 / 708;
@@ -334,10 +348,21 @@
 
   .hint {
     text-align: center; color: rgba(255, 255, 255, 0.92);
-    font-size: 13px; margin-top: 16px; line-height: 1.5;
+    font-size: 13px; margin-top: 16px; line-height: 1.6;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
   }
   .hint strong { color: #ffffff; font-weight: 500; }
+  .hint .snow-tip {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(234, 246, 255, 0.16);
+    border: 1px solid rgba(234, 246, 255, 0.4);
+    color: #eaf6ff;
+    font-size: 12.5px;
+    backdrop-filter: blur(4px);
+  }
 
   .overlay {
     position: fixed; inset: 0;
@@ -382,6 +407,8 @@
 </style>
 </head>
 <body>
+  <canvas id="snowBack" aria-hidden="true"></canvas>
+
   <div class="wrap">
     <header>
       <h1>Таблица Шульте</h1>
@@ -442,9 +469,12 @@
     </div>
 
     <p class="hint">
-      <strong>Совет:</strong> зафиксируйте взгляд в центре таблицы и ищите числа периферийным зрением. Не переводите глаза с цифры на цифру.
+      <strong>Совет:</strong> зафиксируйте взгляд в центре таблицы и ищите числа периферийным зрением. Не переводите глаза с цифры на цифру.<br>
+      <span class="snow-tip">❄ Кликните по снежинке — она лопнет и разлетится на искры</span>
     </p>
   </div>
+
+  <canvas id="snowFront" aria-hidden="true"></canvas>
 
   <div class="overlay" id="overlay">
     <div class="modal">
@@ -514,56 +544,23 @@
     { x: 904, y: 668, s: 24 }, { x: 430, y: 150, s: 26 }
   ];
 
-  // Центры цветных ячеек mix.png (система 1024×708), подогнаны под границы пятен.
   const MIX_SPOTS = [
-    { x: 240, y: 55,  s: 30 }, // красное пятно сверху-слева
-    { x: 295, y: 115, s: 22 }, // оранжевое под красным
-    { x: 372, y: 60,  s: 24 }, // синий прямоугольник
-    { x: 470, y: 50,  s: 24 }, // сиреневый прямоугольник
-    { x: 575, y: 55,  s: 26 }, // салатовый верх
-    { x: 655, y: 90,  s: 20 }, // оранжевая полоса
-    { x: 770, y: 55,  s: 28 }, // бирюзовое сверху-справа
-    { x: 795, y: 140, s: 24 }, // жёлтое справа
-    { x: 372, y: 155, s: 18 }, // розовый маленький
-    { x: 470, y: 150, s: 22 }, // оливковый
-    { x: 555, y: 150, s: 24 }, // бирюзовый круг
-    { x: 630, y: 185, s: 16 }, // маленький салатовый круг
-    { x: 220, y: 170, s: 24 }, // зелёное пятно слева
-    { x: 372, y: 240, s: 22 }, // зелёный прямоугольник
-    { x: 250, y: 242, s: 18 }, // салатовая полоса над оранжевым кругом
-    { x: 795, y: 215, s: 22 }, // розовый полукруг справа
-    { x: 700, y: 225, s: 22 }, // бирюзовая полоса справа
-    { x: 480, y: 265, s: 24 }, // жёлтое середина
-    { x: 575, y: 300, s: 26 }, // лавандовое середина
-    { x: 760, y: 300, s: 22 }, // зелёное справа
-    { x: 840, y: 300, s: 20 }, // бирюзовое крайнее справа
-    { x: 230, y: 320, s: 26 }, // оранжевый круг
-    { x: 390, y: 335, s: 24 }, // розовое пятно
-    { x: 620, y: 380, s: 26 }, // голубое большое
-    { x: 500, y: 380, s: 24 }, // оранжевый ромб
-    { x: 710, y: 380, s: 20 }, // салатовый ромб
-    { x: 795, y: 360, s: 20 }, // зелёный треугольник справа
-    { x: 200, y: 430, s: 24 }, // бирюзовое слева
-    { x: 310, y: 420, s: 24 }, // салатовое середина-слева
-    { x: 420, y: 470, s: 22 }, // бирюзовый ромб
-    { x: 560, y: 460, s: 22 }, // розовый ромб
-    { x: 490, y: 520, s: 24 }, // сиреневый ромб
-    { x: 655, y: 470, s: 22 }, // бирюзовое середина-справа
-    { x: 755, y: 435, s: 20 }, // бирюзовое справа
-    { x: 810, y: 460, s: 20 }, // зелёный треугольник справа
-    { x: 225, y: 550, s: 24 }, // оранжевый треугольник слева
-    { x: 335, y: 525, s: 18 }, // розовый маленький
-    { x: 665, y: 540, s: 20 }, // зелёный треугольник середина
-    { x: 200, y: 620, s: 24 }, // розово-красный угол
-    { x: 305, y: 650, s: 24 }, // розовое пятно низ
-    { x: 460, y: 620, s: 24 }, // синее низ
-    { x: 585, y: 560, s: 22 }, // бирюзовое низ-середина
-    { x: 700, y: 610, s: 22 }, // зелёный треугольник низ-справа
-    { x: 790, y: 600, s: 26 }, // красное справа
-    { x: 800, y: 660, s: 22 }, // бирюзовое низ-справа
-    { x: 510, y: 650, s: 22 }, // синий зигзаг
-    { x: 400, y: 680, s: 20 }, // бирюзовое низ-слева
-    { x: 720, y: 680, s: 16 }  // салатовый маленький низ
+    { x: 240, y: 55,  s: 30 }, { x: 295, y: 115, s: 22 }, { x: 372, y: 60,  s: 24 },
+    { x: 470, y: 50,  s: 24 }, { x: 575, y: 55,  s: 26 }, { x: 655, y: 90,  s: 20 },
+    { x: 770, y: 55,  s: 28 }, { x: 795, y: 140, s: 24 }, { x: 372, y: 155, s: 18 },
+    { x: 470, y: 150, s: 22 }, { x: 555, y: 150, s: 24 }, { x: 630, y: 185, s: 16 },
+    { x: 220, y: 170, s: 24 }, { x: 372, y: 240, s: 22 }, { x: 250, y: 242, s: 18 },
+    { x: 795, y: 215, s: 22 }, { x: 700, y: 225, s: 22 }, { x: 480, y: 265, s: 24 },
+    { x: 575, y: 300, s: 26 }, { x: 760, y: 300, s: 22 }, { x: 840, y: 300, s: 20 },
+    { x: 230, y: 320, s: 26 }, { x: 390, y: 335, s: 24 }, { x: 620, y: 380, s: 26 },
+    { x: 500, y: 380, s: 24 }, { x: 710, y: 380, s: 20 }, { x: 795, y: 360, s: 20 },
+    { x: 200, y: 430, s: 24 }, { x: 310, y: 420, s: 24 }, { x: 420, y: 470, s: 22 },
+    { x: 560, y: 460, s: 22 }, { x: 490, y: 520, s: 24 }, { x: 655, y: 470, s: 22 },
+    { x: 755, y: 435, s: 20 }, { x: 810, y: 460, s: 20 }, { x: 225, y: 550, s: 24 },
+    { x: 335, y: 525, s: 18 }, { x: 665, y: 540, s: 20 }, { x: 200, y: 620, s: 24 },
+    { x: 305, y: 650, s: 24 }, { x: 460, y: 620, s: 24 }, { x: 585, y: 560, s: 22 },
+    { x: 700, y: 610, s: 22 }, { x: 790, y: 600, s: 26 }, { x: 800, y: 660, s: 22 },
+    { x: 510, y: 650, s: 22 }, { x: 400, y: 680, s: 20 }, { x: 720, y: 680, s: 16 }
   ];
 
   function loadRecords() {
@@ -1093,6 +1090,7 @@
     if (!soundOn) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = type; osc.frequency.value = freq;
@@ -1102,6 +1100,7 @@
       osc.start(); osc.stop(audioCtx.currentTime + duration);
     } catch(e) {}
   }
+  window.schultePlayTone = playTone;
 
   soundBtn.addEventListener('click', () => {
     soundOn = !soundOn;
@@ -1129,6 +1128,311 @@
 
   renderRecords();
   startGame();
+})();
+</script>
+
+<script>
+/* ===== СНЕЖНЫЙ СЛОЙ: падение за игрой и перед игрой, клик = взрыв ===== */
+(function() {
+  const backCanvas = document.getElementById('snowBack');
+  const frontCanvas = document.getElementById('snowFront');
+  const overlay = document.getElementById('overlay');
+  if (!backCanvas || !frontCanvas) return;
+  const bctx = backCanvas.getContext('2d');
+  const fctx = frontCanvas.getContext('2d');
+  if (!bctx || !fctx) return;
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0;
+  let flakes = [];
+  let bursts = [];
+  let pointer = { x: -9999, y: -9999, active: false };
+  let hoverFlake = null;
+  let rafId = null;
+  let lastTime = 0;
+  let windPhase = Math.random() * 100;
+
+  const SHARD_COLORS = ['#ffffff', '#eaf6ff', '#d8e4dd', '#e6e0f2', '#bde0fe'];
+
+  function crystalSprite(px) {
+    const c = document.createElement('canvas');
+    c.width = px * 2; c.height = px * 2;
+    const g = c.getContext('2d');
+    g.translate(px, px);
+    g.strokeStyle = 'rgba(255,255,255,0.95)';
+    g.lineWidth = Math.max(1, px * 0.11);
+    g.lineCap = 'round';
+    for (let i = 0; i < 6; i++) {
+      g.save();
+      g.rotate(i * Math.PI / 3);
+      g.beginPath();
+      g.moveTo(0, 0); g.lineTo(0, -px * 0.92);
+      g.moveTo(0, -px * 0.42); g.lineTo(px * 0.3, -px * 0.66);
+      g.moveTo(0, -px * 0.42); g.lineTo(-px * 0.3, -px * 0.66);
+      g.moveTo(0, -px * 0.7); g.lineTo(px * 0.2, -px * 0.88);
+      g.moveTo(0, -px * 0.7); g.lineTo(-px * 0.2, -px * 0.88);
+      g.stroke();
+      g.restore();
+    }
+    g.fillStyle = 'rgba(255,255,255,0.95)';
+    g.beginPath(); g.arc(0, 0, px * 0.16, 0, Math.PI * 2); g.fill();
+    return c;
+  }
+
+  function dotSprite(px) {
+    const c = document.createElement('canvas');
+    c.width = px * 2; c.height = px * 2;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(px, px, 0, px, px, px);
+    grad.addColorStop(0, 'rgba(255,255,255,1)');
+    grad.addColorStop(0.5, 'rgba(255,255,255,0.85)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grad;
+    g.beginPath(); g.arc(px, px, px, 0, Math.PI * 2); g.fill();
+    return c;
+  }
+
+  const SPRITES = {
+    crystalL: crystalSprite(28),
+    crystalM: crystalSprite(18),
+    dot: dotSprite(16)
+  };
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    [backCanvas, frontCanvas].forEach(cv => {
+      cv.width = Math.round(W * DPR);
+      cv.height = Math.round(H * DPR);
+      cv.style.width = W + 'px';
+      cv.style.height = H + 'px';
+    });
+    bctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+  }
+
+  function makeFlake(layer, anywhere) {
+    const isFront = layer === 'front';
+    const r = isFront ? (3 + Math.random() * 4) : (1.6 + Math.random() * 4.6);
+    const crystal = isFront ? Math.random() < 0.8 : Math.random() < 0.42;
+    return {
+      layer,
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : -20 - Math.random() * 60,
+      r,
+      vy: (isFront ? 26 : 16) + Math.random() * (isFront ? 30 : 26),
+      vx: (Math.random() - 0.5) * 12,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 1.4,
+      sway: 8 + Math.random() * 18,
+      swayPhase: Math.random() * Math.PI * 2,
+      swaySpeed: 0.5 + Math.random() * 0.9,
+      alpha: isFront ? (0.5 + Math.random() * 0.35) : (0.35 + Math.random() * 0.5),
+      sprite: crystal ? (r > 4 ? SPRITES.crystalL : SPRITES.crystalM) : SPRITES.dot,
+      crystal
+    };
+  }
+
+  function seed() {
+    const area = W * H;
+    const motionScale = reduceMotion ? 0.45 : 1;
+    const backCount = Math.round(Math.min(120, Math.max(40, area / 15000)) * motionScale);
+    const frontCount = Math.round(Math.min(20, Math.max(8, area / 60000)) * motionScale);
+    flakes = [];
+    for (let i = 0; i < backCount; i++) flakes.push(makeFlake('back', true));
+    for (let i = 0; i < frontCount; i++) flakes.push(makeFlake('front', true));
+    bursts = [];
+  }
+
+  function popFlake(f) {
+    const idx = flakes.indexOf(f);
+    if (idx === -1) return;
+    flakes.splice(idx, 1);
+    const parts = [];
+    const n = 12 + Math.floor(Math.random() * 6);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.5;
+      const sp = 60 + Math.random() * 150;
+      parts.push({
+        x: f.x, y: f.y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 30,
+        life: 0.55 + Math.random() * 0.4,
+        age: 0,
+        len: 2 + Math.random() * 4,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 10,
+        color: SHARD_COLORS[Math.floor(Math.random() * SHARD_COLORS.length)]
+      });
+    }
+    bursts.push({ layer: f.layer, x: f.x, y: f.y, ring: 0, ringLife: 0.4, age: 0, parts });
+    flakes.push(makeFlake(f.layer, false));
+    if (window.schultePlayTone) {
+      window.schultePlayTone(1500 + Math.random() * 500, 0.06, 'triangle');
+      setTimeout(() => window.schultePlayTone && window.schultePlayTone(900, 0.05, 'sine'), 40);
+    }
+  }
+
+  function hitTest(x, y) {
+    for (let i = flakes.length - 1; i >= 0; i--) {
+      const f = flakes[i];
+      if (f.layer !== 'front') continue;
+      if (Math.hypot(x - f.x, y - f.y) <= f.r + 8) return f;
+    }
+    for (let i = flakes.length - 1; i >= 0; i--) {
+      const f = flakes[i];
+      if (f.layer !== 'back') continue;
+      if (Math.hypot(x - f.x, y - f.y) <= f.r + 8) return f;
+    }
+    return null;
+  }
+
+  function onPointerDown(e) {
+    if (overlay && overlay.classList.contains('show')) return;
+    const x = e.clientX, y = e.clientY;
+    const f = hitTest(x, y);
+    if (f) popFlake(f);
+  }
+
+  function onPointerMove(e) {
+    pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+  }
+  function onPointerLeave() { pointer.active = false; pointer.x = -9999; pointer.y = -9999; }
+
+  function drawFlake(ctx, f, hovered) {
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    ctx.globalAlpha = f.alpha;
+    if (f.crystal) {
+      ctx.rotate(f.rot);
+      const s = f.r * 2.4;
+      ctx.drawImage(f.sprite, -s / 2, -s / 2, s, s);
+    } else {
+      const s = f.r * 2.6;
+      ctx.drawImage(f.sprite, -s / 2, -s / 2, s, s);
+    }
+    if (hovered) {
+      ctx.globalAlpha = 0.9;
+      ctx.strokeStyle = 'rgba(234,246,255,0.95)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(0, 0, f.r + 6, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 0.35;
+      ctx.fillStyle = '#eaf6ff';
+      ctx.beginPath();
+      ctx.arc(0, 0, f.r + 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawBurst(ctx, b) {
+    const t = b.age / b.ringLife;
+    if (t < 1) {
+      ctx.save();
+      ctx.globalAlpha = (1 - t) * 0.8;
+      ctx.strokeStyle = '#eaf6ff';
+      ctx.lineWidth = 2 * (1 - t) + 0.5;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, 4 + t * 26, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+    for (const p of b.parts) {
+      const k = 1 - p.age / p.life;
+      if (k <= 0) continue;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = k;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.len / 2, -0.9, p.len, 1.8);
+      ctx.restore();
+    }
+  }
+
+  function step(dt, time) {
+    windPhase += dt * 0.25;
+    const wind = Math.sin(windPhase) * 10;
+
+    hoverFlake = pointer.active ? hitTest(pointer.x, pointer.y) : null;
+    document.body.classList.toggle('snow-hover', !!hoverFlake);
+
+    for (const f of flakes) {
+      f.swayPhase += dt * f.swaySpeed;
+      f.y += f.vy * dt * (reduceMotion ? 0.5 : 1);
+      f.x += (f.vx + wind + Math.cos(f.swayPhase) * f.sway * 0.4) * dt;
+      f.rot += f.vr * dt;
+      if (f.y > H + 24) {
+        f.y = -20 - Math.random() * 40;
+        f.x = Math.random() * W;
+      }
+      if (f.x < -30) f.x = W + 20;
+      if (f.x > W + 30) f.x = -20;
+    }
+
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.age += dt;
+      for (const p of b.parts) {
+        p.age += dt;
+        p.vy += 220 * dt;
+        p.vx *= (1 - 1.6 * dt);
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+      }
+      if (b.age > b.ringLife && b.parts.every(p => p.age >= p.life)) bursts.splice(i, 1);
+    }
+
+    bctx.clearRect(0, 0, W, H);
+    fctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      if (f.layer === 'back') drawFlake(bctx, f, f === hoverFlake);
+    }
+    for (const b of bursts) if (b.layer === 'back') drawBurst(bctx, b);
+    for (const f of flakes) {
+      if (f.layer === 'front') drawFlake(fctx, f, f === hoverFlake);
+    }
+    for (const b of bursts) if (b.layer === 'front') drawBurst(fctx, b);
+  }
+
+  function loop(now) {
+    rafId = requestAnimationFrame(loop);
+    if (!lastTime) lastTime = now;
+    let dt = (now - lastTime) / 1000;
+    lastTime = now;
+    if (dt > 0.05) dt = 0.05;
+    step(dt, now / 1000);
+  }
+
+  function start() {
+    if (rafId === null) {
+      lastTime = 0;
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+  function stop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('orientationchange', resize, { passive: true });
+  window.addEventListener('pointerdown', onPointerDown, true);
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('pointerleave', onPointerLeave, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop(); else start();
+  });
+
+  resize();
+  start();
 })();
 </script>
 </body>
