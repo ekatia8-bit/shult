@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Таблица Шульте — Тренажёр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bushy:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f4f1ec;
+    --surface: #ffffff;
+    --ink: #2b2b33;
+    --muted: #7a7a85;
+    --accent: #6b8e7f;
+    --accent-soft: #d8e4dd;
+    --lavender: #9b8bc2;
+    --lavender-soft: #e6e0f2;
+    --success: #7fa88a;
+    --error: #c97a7a;
+    --secret: #8b6f47;
+    --secret-soft: #f0e6d4;
+    --card: rgba(244, 241, 236, 0.7);
+    --card-line: rgba(213, 208, 200, 0.55);
+    --shadow: 0 4px 20px rgba(60, 60, 80, 0.06);
+  }
+
+  html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #3d6b5c;
+    background-image: url('fon1.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  @media (max-width: 768px) {
+    body { background-attachment: scroll; }
+  }
+
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: rgba(244, 241, 236, 0.35); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 8px;
+    border: 3px solid rgba(244, 241, 236, 0.6);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #5a7d6e; }
+  html { scrollbar-color: var(--accent) rgba(244, 241, 236, 0.35); scrollbar-width: thin; }
+
+  .wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    min-height: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  header { text-align: center; margin-bottom: 28px; }
+
+  header h1 {
+    font-family: 'Bushy', cursive;
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+    line-height: 1.1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  header p {
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 14px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  .panel {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .panel-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+
+  .size-btn {
+    border: 1px solid var(--card-line);
+    background: var(--card);
+    color: var(--ink);
+    padding: 13px 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+    text-align: center;
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .size-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(107, 142, 127, 0.18);
+  }
+  .size-btn:active { transform: translateY(0); }
+
+  .size-btn[data-size="mosaic"], .size-btn[data-size="triangles"], .size-btn[data-size="circles"],
+  .size-btn[data-size="borderless"], .size-btn[data-size="colorful"], .size-btn[data-size="fonts"],
+  .size-btn[data-size="radial"], .size-btn[data-size="star"], .size-btn[data-size="colornum"],
+  .size-btn[data-size="mix"] { color: var(--secret); }
+
+  .size-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(107, 142, 127, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .action-btn {
+    border: none; background: var(--accent); color: white;
+    padding: 11px 26px; font-size: 14px; font-weight: 500;
+    border-radius: 12px; cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 3px 10px rgba(107, 142, 127, 0.25);
+  }
+  .action-btn:hover { background: #5a7d6e; }
+  .action-btn:active { transform: scale(0.97); }
+  .action-btn.secondary {
+    background: var(--card); color: var(--ink);
+    border: 1px solid var(--card-line);
+    box-shadow: none;
+  }
+  .action-btn.secondary:hover { background: rgba(233, 229, 222, 0.9); }
+  .action-btn.muted { background: var(--muted); box-shadow: none; }
+
+  .status { display: flex; justify-content: space-around; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .status-item { text-align: center; }
+  .status-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+  .status-value { font-size: 26px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .status-value.target { color: var(--lavender); }
+
+  .grid-wrap { display: flex; justify-content: center; padding: 8px; }
+
+  .grid { display: grid; gap: 6px; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; }
+
+  .cell {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(4px);
+    border: 1.5px solid transparent; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; color: var(--ink);
+    cursor: pointer; user-select: none;
+    transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 1px 3px rgba(60, 60, 80, 0.04);
+    position: relative; overflow: hidden;
+  }
+  .cell:hover { background: var(--accent-soft); transform: translateY(-1px); }
+  .cell.done { background: var(--accent-soft); color: var(--accent); cursor: default; opacity: 0.55; }
+  .cell.done:hover { transform: none; }
+  .cell.wrong { animation: shake 0.35s ease; background: #f7e2e2; border-color: var(--error); }
+  .cell.correct-flash { animation: pop 0.35s ease; }
+
+  .cell.mosaic-1 { background: rgba(253, 251, 247, 0.9); }
+  .cell.mosaic-2 { background: rgba(245, 240, 232, 0.9); }
+  .cell.mosaic-3 { background: rgba(240, 235, 227, 0.9); }
+  .cell.mosaic-4 { background: rgba(237, 231, 220, 0.9); }
+  .cell.mosaic-5 { background: rgba(247, 243, 236, 0.9); }
+  .cell.mosaic-1:hover, .cell.mosaic-2:hover, .cell.mosaic-3:hover,
+  .cell.mosaic-4:hover, .cell.mosaic-5:hover { background: var(--accent-soft); }
+  .cell.mosaic-1.done, .cell.mosaic-2.done, .cell.mosaic-3.done,
+  .cell.mosaic-4.done, .cell.mosaic-5.done { background: var(--accent-soft); opacity: 0.55; }
+
+  .cell.borderless {
+    background: transparent !important; border: none !important;
+    box-shadow: none !important; border-radius: 0; backdrop-filter: none;
+    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.6);
+  }
+  .cell.borderless:hover { background: var(--accent-soft) !important; border-radius: 8px; text-shadow: none; }
+  .cell.borderless.done { opacity: 0.3; background: transparent !important; }
+
+  .cell.color-1 { background: rgba(253, 226, 228, 0.9); color: #7a2e2e; }
+  .cell.color-2 { background: rgba(226, 240, 203, 0.9); color: #3d5a1e; }
+  .cell.color-3 { background: rgba(189, 224, 254, 0.9); color: #1e3a5a; }
+  .cell.color-4 { background: rgba(255, 214, 165, 0.9); color: #6b4423; }
+  .cell.color-5 { background: rgba(205, 180, 219, 0.9); color: #4a2d5a; }
+  .cell.color-6 { background: rgba(255, 200, 221, 0.9); color: #6b2d4a; }
+  .cell.color-7 { background: rgba(162, 210, 255, 0.9); color: #1e3a5a; }
+  .cell.color-8 { background: rgba(189, 224, 254, 0.9); color: #2d4a6b; }
+  .cell.color-1:hover, .cell.color-2:hover, .cell.color-3:hover, .cell.color-4:hover,
+  .cell.color-5:hover, .cell.color-6:hover, .cell.color-7:hover, .cell.color-8:hover { filter: brightness(0.95); }
+  .cell.color-1.done, .cell.color-2.done, .cell.color-3.done, .cell.color-4.done,
+  .cell.color-5.done, .cell.color-6.done, .cell.color-7.done, .cell.color-8.done { opacity: 0.4; filter: grayscale(0.5); }
+
+  .font-serif { font-family: Georgia, "Times New Roman", serif; }
+  .font-mono { font-family: "Courier New", Courier, monospace; }
+  .font-cursive { font-family: "Brush Script MT", "Segoe Script", cursive; }
+  .font-display { font-family: "Arial Black", "Impact", sans-serif; letter-spacing: -1px; }
+  .font-light { font-weight: 300; }
+  .font-heavy { font-weight: 900; }
+  .font-italic { font-style: italic; }
+
+  .svg-grid { width: 100%; max-width: 560px; aspect-ratio: 1 / 1; position: relative; }
+  .svg-grid svg { width: 100%; height: 100%; display: block; }
+
+  .shape { cursor: pointer; transition: opacity 0.2s ease, filter 0.2s ease; }
+  .shape:hover { filter: brightness(0.92); }
+  .shape.done { opacity: 0.25; cursor: default; pointer-events: none; }
+  .shape-text { pointer-events: none; user-select: none; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+
+  /* ===== ФОТО-ДОСКИ: zvez.png и mix.png + кликабельные цифры ===== */
+  .photo-board {
+    max-width: 760px;
+    aspect-ratio: 1024 / 708;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  }
+  .photo-board .board-img {
+    position: absolute; inset: 0;
+    background-image: url('zvez.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .photo-board.mix-board .board-img { background-image: url('mix.png'); }
+  .photo-board svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .photo-board .hit { fill: transparent; transition: fill 0.15s ease; }
+  .photo-board .shape:hover .hit { fill: rgba(107, 142, 127, 0.16); }
+  .photo-board .shape:hover .shape-text { fill: var(--accent); }
+  .photo-board .shape.done { opacity: 1; pointer-events: none; }
+  .photo-board .shape.done .hit { fill: rgba(107, 142, 127, 0.22); }
+  .photo-board .shape.done .shape-text { fill: var(--accent); opacity: 0.45; text-decoration: line-through; }
+  .photo-board .shape-text { fill: #1c1c22; font-family: Georgia, "Times New Roman", serif; }
+
+  .mix-board .shape-text {
+    fill: #14141a;
+    stroke: rgba(255, 255, 255, 0.92);
+    stroke-width: 3.5;
+    paint-order: stroke;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 800;
+  }
+  .mix-board .shape:hover .hit { fill: rgba(255, 255, 255, 0.28); }
+  .mix-board .shape:hover .shape-text { fill: #000; }
+  .mix-board .shape.done .hit { fill: rgba(255, 255, 255, 0.45); }
+  .mix-board .shape.done .shape-text {
+    fill: #ffffff;
+    stroke: rgba(0, 0, 0, 0.35);
+    opacity: 0.9;
+    text-decoration: line-through;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+  }
+  @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+  .cell, .shape { animation: fadeIn 0.3s ease backwards; }
+
+  .records {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .record {
+    background: var(--card);
+    border: 1px solid rgba(213, 208, 200, 0.35);
+    border-radius: 12px;
+    padding: 12px 6px;
+    text-align: center;
+    min-width: 0;
+  }
+  .record-size {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .record-time { font-size: 17px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .record-time.empty { color: var(--muted); font-weight: 400; font-size: 14px; }
+  .record.secret-record .record-size { color: var(--secret); }
+  .record.secret-record .record-time { color: var(--secret); }
+
+  .hint {
+    text-align: center; color: rgba(255, 255, 255, 0.92);
+    font-size: 13px; margin-top: 16px; line-height: 1.5;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+  }
+  .hint strong { color: #ffffff; font-weight: 500; }
+
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(40, 40, 50, 0.4);
+    backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 20px;
+  }
+  .overlay.show { display: flex; animation: fadeIn 0.25s ease; }
+  .modal {
+    background: var(--surface); border-radius: 20px;
+    padding: 32px 28px; text-align: center;
+    max-width: 380px; width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  }
+  .modal h2 { font-size: 22px; margin-bottom: 8px; }
+  .modal .big-time { font-size: 42px; font-weight: 700; color: var(--accent); margin: 16px 0; font-variant-numeric: tabular-nums; }
+  .modal .new-record {
+    display: inline-block; background: var(--lavender-soft); color: var(--lavender);
+    padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; margin-bottom: 16px;
+  }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+
+  @media (max-width: 900px) {
+    .mode-grid, .records { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 520px) {
+    header h1 { font-size: 32px; }
+    .status-value { font-size: 22px; }
+    .cell { font-size: 14px; }
+    .grid { max-width: 100%; }
+    .action-btn { padding: 10px 16px; font-size: 13px; }
+    .size-btn { font-size: 11px; padding: 10px 4px; }
+    .mode-grid, .records { gap: 8px; }
+    .record { padding: 10px 4px; }
+    .record-size { font-size: 10.5px; }
+    .record-time { font-size: 15px; }
+    .wrap { padding: 20px 12px 40px; }
+    .panel { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Таблица Шульте</h1>
+      <p>Находите числа по порядку как можно быстрее, глядя в центр таблицы</p>
+    </header>
+
+    <div class="panel">
+      <div class="panel-title">Режимы</div>
+      <div class="mode-grid" id="sizeGroup">
+        <button class="size-btn" data-size="3">3×3</button>
+        <button class="size-btn" data-size="4">4×4</button>
+        <button class="size-btn active" data-size="5">5×5</button>
+        <button class="size-btn" data-size="6">6×6</button>
+        <button class="size-btn" data-size="7">7×7</button>
+        <button class="size-btn" data-size="8">8×8</button>
+        <button class="size-btn" data-size="mosaic">Мозаика</button>
+        <button class="size-btn" data-size="triangles">Треуг.</button>
+        <button class="size-btn" data-size="circles">Круги</button>
+        <button class="size-btn" data-size="borderless">Чисто</button>
+        <button class="size-btn" data-size="colorful">Цвет</button>
+        <button class="size-btn" data-size="fonts">Шрифт</button>
+        <button class="size-btn" data-size="radial">Сектора</button>
+        <button class="size-btn" data-size="star">Звезда</button>
+        <button class="size-btn" data-size="colornum">Яркие</button>
+        <button class="size-btn" data-size="mix">Микс</button>
+      </div>
+      <div class="action-row">
+        <button class="action-btn" id="startBtn">Новая игра</button>
+        <button class="action-btn secondary" id="resetBtn">Сбросить рекорды</button>
+        <button class="action-btn secondary" id="soundBtn" title="Включить / выключить звук">Звук: вкл</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="status">
+        <div class="status-item">
+          <div class="status-label">Время</div>
+          <div class="status-value" id="timer">0.00</div>
+        </div>
+        <div class="status-item">
+          <div class="status-label">Искомое число</div>
+          <div class="status-value target" id="target">—</div>
+        </div>
+        <div class="status-item">
+          <div class="status-label">Прогресс</div>
+          <div class="status-value" id="progress">0 / 0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel grid-wrap" id="gridContainer">
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Рекорды</div>
+      <div class="records" id="records"></div>
+    </div>
+
+    <p class="hint">
+      <strong>Совет:</strong> зафиксируйте взгляд в центре таблицы и ищите числа периферийным зрением. Не переводите глаза с цифры на цифру.
+    </p>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h2 id="modalTitle">Отлично!</h2>
+      <div class="big-time" id="modalTime">0.00</div>
+      <div class="new-record" id="modalRecord" style="display:none;">Новый рекорд!</div>
+      <p id="modalText" style="color:var(--muted); font-size:14px;">Таблица пройдена</p>
+      <div class="modal-actions">
+        <button class="action-btn" id="modalRestart">Ещё раз</button>
+        <button class="action-btn secondary" id="modalClose">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const SIZES = [3, 4, 5, 6, 7, 8];
+  const SECRET_MODES = ['mosaic', 'triangles', 'circles', 'borderless', 'colorful', 'fonts', 'radial', 'star', 'colornum', 'mix'];
+  const STORAGE_KEY = 'schulte_records_v13';
+
+  const gridEl = document.getElementById('grid');
+  const gridContainer = document.getElementById('gridContainer');
+  const timerEl = document.getElementById('timer');
+  const targetEl = document.getElementById('target');
+  const progressEl = document.getElementById('progress');
+  const recordsEl = document.getElementById('records');
+  const startBtn = document.getElementById('startBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const soundBtn = document.getElementById('soundBtn');
+  const sizeGroup = document.getElementById('sizeGroup');
+  const overlay = document.getElementById('overlay');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalTime = document.getElementById('modalTime');
+  const modalRecord = document.getElementById('modalRecord');
+  const modalText = document.getElementById('modalText');
+  const modalRestart = document.getElementById('modalRestart');
+  const modalClose = document.getElementById('modalClose');
+
+  let currentSize = 5;
+  let currentNumericSize = 5;
+  let currentTarget = 1;
+  let totalCells = 25;
+  let startTime = 0;
+  let timerInterval = null;
+  let running = false;
+  let soundOn = true;
+  let records = loadRecords();
+
+  const SECRET_NAMES = {
+    mosaic: 'Мозаика', triangles: 'Треуг.', circles: 'Круги', borderless: 'Чисто',
+    colorful: 'Цвет', fonts: 'Шрифт', radial: 'Сектора', star: 'Звезда',
+    colornum: 'Яркие', mix: 'Микс'
+  };
+
+  const STAR_SPOTS = [
+    { x: 100, y: 140, s: 32 }, { x: 300, y: 110, s: 44 }, { x: 512, y: 44, s: 26 },
+    { x: 724, y: 110, s: 44 }, { x: 925, y: 140, s: 32 }, { x: 450, y: 250, s: 28 },
+    { x: 575, y: 250, s: 28 }, { x: 145, y: 300, s: 42 }, { x: 145, y: 440, s: 42 },
+    { x: 880, y: 300, s: 42 }, { x: 880, y: 440, s: 42 }, { x: 360, y: 318, s: 24 },
+    { x: 665, y: 318, s: 24 }, { x: 360, y: 420, s: 24 }, { x: 665, y: 420, s: 24 },
+    { x: 512, y: 370, s: 22 }, { x: 512, y: 470, s: 26 }, { x: 465, y: 560, s: 24 },
+    { x: 560, y: 560, s: 24 }, { x: 512, y: 650, s: 26 }, { x: 262, y: 597, s: 18 },
+    { x: 344, y: 597, s: 18 }, { x: 262, y: 650, s: 18 }, { x: 344, y: 650, s: 18 },
+    { x: 681, y: 597, s: 18 }, { x: 763, y: 597, s: 18 }, { x: 681, y: 650, s: 18 },
+    { x: 763, y: 650, s: 18 }, { x: 140, y: 565, s: 26 }, { x: 370, y: 686, s: 20 },
+    { x: 884, y: 565, s: 26 }, { x: 657, y: 686, s: 20 }, { x: 120, y: 668, s: 24 },
+    { x: 904, y: 668, s: 24 }, { x: 430, y: 150, s: 26 }
+  ];
+
+  // Центры цветных ячеек mix.png (система 1024×708), подогнаны под границы пятен.
+  const MIX_SPOTS = [
+    { x: 240, y: 55,  s: 30 }, // красное пятно сверху-слева
+    { x: 295, y: 115, s: 22 }, // оранжевое под красным
+    { x: 372, y: 60,  s: 24 }, // синий прямоугольник
+    { x: 470, y: 50,  s: 24 }, // сиреневый прямоугольник
+    { x: 575, y: 55,  s: 26 }, // салатовый верх
+    { x: 655, y: 90,  s: 20 }, // оранжевая полоса
+    { x: 770, y: 55,  s: 28 }, // бирюзовое сверху-справа
+    { x: 795, y: 140, s: 24 }, // жёлтое справа
+    { x: 372, y: 155, s: 18 }, // розовый маленький
+    { x: 470, y: 150, s: 22 }, // оливковый
+    { x: 555, y: 150, s: 24 }, // бирюзовый круг
+    { x: 630, y: 185, s: 16 }, // маленький салатовый круг
+    { x: 220, y: 170, s: 24 }, // зелёное пятно слева
+    { x: 372, y: 240, s: 22 }, // зелёный прямоугольник
+    { x: 250, y: 242, s: 18 }, // салатовая полоса над оранжевым кругом
+    { x: 795, y: 215, s: 22 }, // розовый полукруг справа
+    { x: 700, y: 225, s: 22 }, // бирюзовая полоса справа
+    { x: 480, y: 265, s: 24 }, // жёлтое середина
+    { x: 575, y: 300, s: 26 }, // лавандовое середина
+    { x: 760, y: 300, s: 22 }, // зелёное справа
+    { x: 840, y: 300, s: 20 }, // бирюзовое крайнее справа
+    { x: 230, y: 320, s: 26 }, // оранжевый круг
+    { x: 390, y: 335, s: 24 }, // розовое пятно
+    { x: 620, y: 380, s: 26 }, // голубое большое
+    { x: 500, y: 380, s: 24 }, // оранжевый ромб
+    { x: 710, y: 380, s: 20 }, // салатовый ромб
+    { x: 795, y: 360, s: 20 }, // зелёный треугольник справа
+    { x: 200, y: 430, s: 24 }, // бирюзовое слева
+    { x: 310, y: 420, s: 24 }, // салатовое середина-слева
+    { x: 420, y: 470, s: 22 }, // бирюзовый ромб
+    { x: 560, y: 460, s: 22 }, // розовый ромб
+    { x: 490, y: 520, s: 24 }, // сиреневый ромб
+    { x: 655, y: 470, s: 22 }, // бирюзовое середина-справа
+    { x: 755, y: 435, s: 20 }, // бирюзовое справа
+    { x: 810, y: 460, s: 20 }, // зелёный треугольник справа
+    { x: 225, y: 550, s: 24 }, // оранжевый треугольник слева
+    { x: 335, y: 525, s: 18 }, // розовый маленький
+    { x: 665, y: 540, s: 20 }, // зелёный треугольник середина
+    { x: 200, y: 620, s: 24 }, // розово-красный угол
+    { x: 305, y: 650, s: 24 }, // розовое пятно низ
+    { x: 460, y: 620, s: 24 }, // синее низ
+    { x: 585, y: 560, s: 22 }, // бирюзовое низ-середина
+    { x: 700, y: 610, s: 22 }, // зелёный треугольник низ-справа
+    { x: 790, y: 600, s: 26 }, // красное справа
+    { x: 800, y: 660, s: 22 }, // бирюзовое низ-справа
+    { x: 510, y: 650, s: 22 }, // синий зигзаг
+    { x: 400, y: 680, s: 20 }, // бирюзовое низ-слева
+    { x: 720, y: 680, s: 16 }  // салатовый маленький низ
+  ];
+
+  function loadRecords() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (data && typeof data === 'object') return data;
+    } catch(e) {}
+    return {};
+  }
+  function saveRecords() { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+
+  function renderRecords() {
+    recordsEl.innerHTML = '';
+    SIZES.forEach(size => {
+      const div = document.createElement('div');
+      div.className = 'record';
+      const time = records[size];
+      div.innerHTML = `
+        <div class="record-size">${size}×${size}</div>
+        <div class="record-time ${time ? '' : 'empty'}">${time ? formatTime(time) : '—'}</div>`;
+      recordsEl.appendChild(div);
+    });
+    SECRET_MODES.forEach(mode => {
+      const div = document.createElement('div');
+      div.className = 'record secret-record';
+      const time = records[mode];
+      div.innerHTML = `
+        <div class="record-size">${SECRET_NAMES[mode]}</div>
+        <div class="record-time ${time ? '' : 'empty'}">${time ? formatTime(time) : '—'}</div>`;
+      recordsEl.appendChild(div);
+    });
+  }
+
+  function formatTime(sec) {
+    if (sec < 60) return sec.toFixed(2);
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${m}:${s.toFixed(2).padStart(5, '0')}`;
+  }
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function clearGrid() {
+    gridEl.innerHTML = '';
+    gridEl.style.display = '';
+    gridEl.className = 'grid';
+    gridEl.style = '';
+    const existing = gridContainer.querySelector('.svg-grid');
+    if (existing) existing.remove();
+  }
+
+  function buildNormalGrid() {
+    clearGrid();
+    totalCells = currentNumericSize * currentNumericSize;
+    gridEl.style.gridTemplateColumns = `repeat(${currentNumericSize}, 1fr)`;
+    const fontSizes = { 3: 36, 4: 28, 5: 22, 6: 18, 7: 15, 8: 13 };
+    const fontSize = fontSizes[currentNumericSize] || 14;
+    const numbers = shuffle(Array.from({ length: totalCells }, (_, i) => i + 1));
+    numbers.forEach((num, idx) => {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.textContent = num;
+      cell.style.fontSize = fontSize + 'px';
+      cell.style.animationDelay = (idx * 8) + 'ms';
+      cell.addEventListener('click', () => handleClick(cell, num));
+      gridEl.appendChild(cell);
+    });
+  }
+
+  function generateMosaic() {
+    const GRID = 6;
+    const occupied = Array.from({ length: GRID }, () => Array(GRID).fill(false));
+    const blocks = [];
+    const blockSizes = [[1,1],[1,1],[1,1],[1,1],[1,2],[1,2],[2,1],[2,1],[2,2]];
+    for (let r = 0; r < GRID; r++) {
+      for (let c = 0; c < GRID; c++) {
+        if (occupied[r][c]) continue;
+        const sizes = shuffle([...blockSizes]);
+        let placed = false;
+        for (const [h, w] of sizes) {
+          if (r + h > GRID || c + w > GRID) continue;
+          let fits = true;
+          for (let dr = 0; dr < h && fits; dr++)
+            for (let dc = 0; dc < w && fits; dc++)
+              if (occupied[r + dr][c + dc]) fits = false;
+          if (fits) {
+            for (let dr = 0; dr < h; dr++)
+              for (let dc = 0; dc < w; dc++) occupied[r + dr][c + dc] = true;
+            blocks.push({ r, c, h, w }); placed = true; break;
+          }
+        }
+        if (!placed) { occupied[r][c] = true; blocks.push({ r, c, h: 1, w: 1 }); }
+      }
+    }
+    return blocks;
+  }
+
+  function buildMosaicGrid() {
+    clearGrid();
+    const blocks = generateMosaic();
+    totalCells = blocks.length;
+    gridEl.style.gridTemplateColumns = 'repeat(6, 1fr)';
+    gridEl.style.gridTemplateRows = 'repeat(6, 1fr)';
+    const numbers = shuffle(Array.from({ length: totalCells }, (_, i) => i + 1));
+    blocks.forEach((block, idx) => {
+      const cell = document.createElement('div');
+      cell.className = 'cell mosaic-' + ((idx % 5) + 1);
+      cell.textContent = numbers[idx];
+      cell.style.gridColumn = `${block.c + 1} / span ${block.w}`;
+      cell.style.gridRow = `${block.r + 1} / span ${block.h}`;
+      cell.style.fontSize = Math.round(20 * Math.sqrt(block.h * block.w)) + 'px';
+      cell.style.animationDelay = (idx * 15) + 'ms';
+      cell.addEventListener('click', () => handleClick(cell, numbers[idx]));
+      gridEl.appendChild(cell);
+    });
+  }
+
+  function makeSvg() {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 500 500');
+    return { svgNS, svg };
+  }
+
+  function finishSvgBoard(svg, count) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'svg-grid';
+    wrapper.appendChild(svg);
+    gridContainer.appendChild(wrapper);
+    totalCells = count;
+  }
+
+  function buildTrianglesGrid() {
+    clearGrid();
+    gridEl.style.display = 'none';
+    const { svgNS, svg } = makeSvg();
+    const N = 25, GRID = 5, cellSize = 500 / GRID;
+    const colors = ['#d4c5f0','#f5c6c6','#c6e0f5','#f5d9c6','#e0c6f5','#c6f5d9','#f5c6e0','#c6d9f5','#f5e6c6','#d9f5c6','#e8d5f5','#f5d5d5','#d5e8f5','#f5e0d5','#e0d5f5','#d5f5e0','#f5d5e0','#d5e0f5','#f5edd5','#e0f5d5','#c9b8e8','#e8b8b8','#b8d0e8','#e8d0b8','#d0b8e8'];
+    const positions = [];
+    for (let i = 0; i < N; i++) {
+      const row = Math.floor(i / GRID), col = i % GRID;
+      const bx = col * cellSize + cellSize / 2, by = row * cellSize + cellSize / 2;
+      positions.push({
+        x: Math.max(40, Math.min(460, bx + (Math.random() - 0.5) * cellSize * 0.5)),
+        y: Math.max(40, Math.min(460, by + (Math.random() - 0.5) * cellSize * 0.5))
+      });
+    }
+    const shuffled = shuffle([...positions]);
+    const numbers = shuffle(Array.from({ length: N }, (_, i) => i + 1));
+    for (let i = 0; i < N; i++) {
+      const cx = shuffled[i].x, cy = shuffled[i].y;
+      const size = 55 + Math.random() * 25;
+      const rad = (Math.random() * 360 - 90) * Math.PI / 180;
+      const r = size / 2;
+      const pts = [];
+      for (let k = 0; k < 3; k++) {
+        const a = rad + k * 2 * Math.PI / 3;
+        pts.push(`${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`);
+      }
+      const poly = document.createElementNS(svgNS, 'polygon');
+      poly.setAttribute('points', pts.join(' '));
+      poly.setAttribute('fill', colors[i % colors.length]);
+      poly.setAttribute('stroke', '#2b2b33');
+      poly.setAttribute('stroke-width', '1.5');
+      poly.setAttribute('stroke-linejoin', 'round');
+      poly.setAttribute('opacity', '0.88');
+      const g = document.createElementNS(svgNS, 'g');
+      g.classList.add('shape');
+      g.style.animationDelay = (i * 15) + 'ms';
+      g.appendChild(poly);
+      const t = document.createElementNS(svgNS, 'text');
+      t.setAttribute('x', cx); t.setAttribute('y', cy + 1);
+      t.setAttribute('class', 'shape-text'); t.setAttribute('font-size', '20');
+      t.setAttribute('fill', '#2b2b33'); t.textContent = numbers[i];
+      g.appendChild(t);
+      g.addEventListener('click', () => handleShapeClick(g, numbers[i]));
+      svg.appendChild(g);
+    }
+    finishSvgBoard(svg, N);
+  }
+
+  function buildCirclesGrid() {
+    clearGrid();
+    gridEl.style.display = 'none';
+    const { svgNS, svg } = makeSvg();
+    const N = 25;
+    const circles = [];
+    const colors = ['#fde2e4','#e2f0cb','#bde0fe','#ffd6a5','#cdb4db','#ffc8dd','#a2d2ff','#d4e7c5','#f5e6cc','#e6e0f2','#ffd3b6','#d5aaff'];
+    let attempts = 0;
+    while (circles.length < N && attempts < 5000) {
+      attempts++;
+      const r = 20 + Math.random() * 35;
+      const x = r + Math.random() * (500 - 2 * r);
+      const y = r + Math.random() * (500 - 2 * r);
+      let ok = true;
+      for (const c of circles) {
+        if (Math.hypot(x - c.x, y - c.y) < r + c.r + 3) { ok = false; break; }
+      }
+      if (ok) circles.push({ x, y, r });
+    }
+    while (circles.length < N) {
+      const i = circles.length;
+      circles.push({ x: (i % 5) * 100 + 50, y: Math.floor(i / 5) * 100 + 50, r: 35 });
+    }
+    const numbers = shuffle(Array.from({ length: N }, (_, i) => i + 1));
+    circles.forEach((c, i) => {
+      const g = document.createElementNS(svgNS, 'g');
+      g.classList.add('shape');
+      g.style.animationDelay = (i * 20) + 'ms';
+      const cir = document.createElementNS(svgNS, 'circle');
+      cir.setAttribute('cx', c.x); cir.setAttribute('cy', c.y); cir.setAttribute('r', c.r);
+      cir.setAttribute('fill', colors[i % colors.length]);
+      cir.setAttribute('stroke', '#2b2b33'); cir.setAttribute('stroke-width', '1.5');
+      const t = document.createElementNS(svgNS, 'text');
+      t.setAttribute('x', c.x); t.setAttribute('y', c.y + 1);
+      t.setAttribute('class', 'shape-text');
+      t.setAttribute('font-size', Math.round(12 + c.r * 0.4));
+      t.setAttribute('fill', '#2b2b33'); t.textContent = numbers[i];
+      g.appendChild(cir); g.appendChild(t);
+      g.addEventListener('click', () => handleShapeClick(g, numbers[i]));
+      svg.appendChild(g);
+    });
+    finishSvgBoard(svg, N);
+  }
+
+  function buildBorderlessGrid() {
+    clearGrid();
+    const size = currentNumericSize;
+    totalCells = size * size;
+    gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+    gridEl.style.gap = '2px';
+    const fontSizes = { 3: 40, 4: 32, 5: 26, 6: 22, 7: 18, 8: 15 };
+    const numbers = shuffle(Array.from({ length: totalCells }, (_, i) => i + 1));
+    numbers.forEach((num, idx) => {
+      const cell = document.createElement('div');
+      cell.className = 'cell borderless';
+      cell.textContent = num;
+      cell.style.fontSize = (fontSizes[size] || 14) + 'px';
+      cell.style.animationDelay = (idx * 8) + 'ms';
+      cell.addEventListener('click', () => handleClick(cell, num));
+      gridEl.appendChild(cell);
+    });
+  }
+
+  function buildColorfulGrid() {
+    clearGrid();
+    gridEl.style.gridTemplateColumns = 'repeat(6, 1fr)';
+    gridEl.style.gridTemplateRows = 'repeat(6, 1fr)';
+    gridEl.style.gap = '5px';
+    const blocks = generateMosaic();
+    totalCells = blocks.length;
+    const numbers = shuffle(Array.from({ length: totalCells }, (_, i) => i + 1));
+    blocks.forEach((block, idx) => {
+      const cell = document.createElement('div');
+      cell.className = 'cell color-' + ((idx % 8) + 1);
+      cell.textContent = numbers[idx];
+      cell.style.gridColumn = `${block.c + 1} / span ${block.w}`;
+      cell.style.gridRow = `${block.r + 1} / span ${block.h}`;
+      cell.style.fontSize = Math.round(18 * Math.sqrt(block.h * block.w)) + 'px';
+      cell.style.animationDelay = (idx * 15) + 'ms';
+      cell.addEventListener('click', () => handleClick(cell, numbers[idx]));
+      gridEl.appendChild(cell);
+    });
+  }
+
+  function buildFontsGrid() {
+    clearGrid();
+    const size = currentNumericSize;
+    totalCells = size * size;
+    gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+    gridEl.style.gap = '6px';
+    const fams = ['font-serif', 'font-mono', 'font-cursive', 'font-display', ''];
+    const weights = ['font-light', 'font-heavy', ''];
+    const styles = ['font-italic', ''];
+    const colors = ['#2b2b33', '#6b2d4a', '#1e3a5a', '#3d5a1e', '#6b4423', '#4a2d5a'];
+    const baseSizes = { 3: 36, 4: 28, 5: 22, 6: 18, 7: 15, 8: 13 };
+    const numbers = shuffle(Array.from({ length: totalCells }, (_, i) => i + 1));
+    numbers.forEach((num, idx) => {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      const f = fams[Math.floor(Math.random() * fams.length)]; if (f) cell.classList.add(f);
+      const w = weights[Math.floor(Math.random() * weights.length)]; if (w) cell.classList.add(w);
+      const s = styles[Math.floor(Math.random() * styles.length)]; if (s) cell.classList.add(s);
+      cell.style.fontSize = Math.round((baseSizes[size] || 14) * (0.6 + Math.random() * 0.9)) + 'px';
+      cell.style.color = colors[Math.floor(Math.random() * colors.length)];
+      cell.textContent = num;
+      cell.style.animationDelay = (idx * 8) + 'ms';
+      cell.addEventListener('click', () => handleClick(cell, num));
+      gridEl.appendChild(cell);
+    });
+  }
+
+  function buildRadialGrid() {
+    clearGrid();
+    gridEl.style.display = 'none';
+    const { svgNS, svg } = makeSvg();
+    const cx = 250, cy = 250, N = 25;
+    const colors = ['#fde2e4','#e2f0cb','#bde0fe','#ffd6a5','#cdb4db','#ffc8dd','#a2d2ff','#d4e7c5','#f5e6cc','#e6e0f2','#ffd3b6','#d5aaff','#ffe0b2','#c8e6c9','#bbdefb'];
+    const rings = [
+      { count: 1, rInner: 0, rOuter: 55, fs: 28 },
+      { count: 8, rInner: 55, rOuter: 130, fs: 20 },
+      { count: 16, rInner: 130, rOuter: 220, fs: 16 }
+    ];
+    const numbers = shuffle(Array.from({ length: N }, (_, i) => i + 1));
+    let n = 0;
+    rings.forEach(ring => {
+      const step = 2 * Math.PI / ring.count;
+      for (let i = 0; i < ring.count; i++) {
+        const a = i * step - Math.PI / 2;
+        const rm = (ring.rInner + ring.rOuter) / 2;
+        const x = cx + rm * Math.cos(a), y = cy + rm * Math.sin(a);
+        let shape;
+        if (ring.count === 1) {
+          shape = document.createElementNS(svgNS, 'circle');
+          shape.setAttribute('cx', cx); shape.setAttribute('cy', cy); shape.setAttribute('r', ring.rOuter);
+        } else {
+          const a1 = a - step / 2, a2 = a + step / 2;
+          const p = (r, ang) => [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+          const [x1, y1] = p(ring.rInner, a1), [x2, y2] = p(ring.rOuter, a1);
+          const [x3, y3] = p(ring.rOuter, a2), [x4, y4] = p(ring.rInner, a2);
+          shape = document.createElementNS(svgNS, 'path');
+          shape.setAttribute('d', `M ${x1} ${y1} L ${x2} ${y2} A ${ring.rOuter} ${ring.rOuter} 0 0 1 ${x3} ${y3} L ${x4} ${y4} A ${ring.rInner} ${ring.rInner} 0 0 0 ${x1} ${y1} Z`);
+        }
+        shape.setAttribute('fill', colors[n % colors.length]);
+        shape.setAttribute('stroke', '#2b2b33'); shape.setAttribute('stroke-width', '1.5');
+        const g = document.createElementNS(svgNS, 'g');
+        g.classList.add('shape');
+        g.style.animationDelay = (n * 15) + 'ms';
+        g.appendChild(shape);
+        const t = document.createElementNS(svgNS, 'text');
+        t.setAttribute('x', x); t.setAttribute('y', y + 1);
+        t.setAttribute('class', 'shape-text'); t.setAttribute('font-size', ring.fs);
+        t.setAttribute('fill', '#2b2b33'); t.textContent = numbers[n];
+        g.appendChild(t);
+        const num = numbers[n];
+        g.addEventListener('click', () => handleShapeClick(g, num));
+        svg.appendChild(g);
+        n++;
+      }
+    });
+    finishSvgBoard(svg, N);
+  }
+
+  function buildPhotoBoard(spots, extraClass) {
+    clearGrid();
+    gridEl.style.display = 'none';
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'svg-grid photo-board' + (extraClass ? ' ' + extraClass : '');
+
+    const img = document.createElement('div');
+    img.className = 'board-img';
+    wrapper.appendChild(img);
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 1024 708');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+
+    const N = spots.length;
+    const numbers = shuffle(Array.from({ length: N }, (_, i) => i + 1));
+
+    spots.forEach((spot, i) => {
+      const num = numbers[i];
+      const g = document.createElementNS(svgNS, 'g');
+      g.classList.add('shape');
+      g.style.animationDelay = (i * 10) + 'ms';
+
+      const hit = document.createElementNS(svgNS, 'circle');
+      hit.setAttribute('class', 'hit');
+      hit.setAttribute('cx', spot.x);
+      hit.setAttribute('cy', spot.y);
+      hit.setAttribute('r', Math.max(12, spot.s * 0.6));
+      g.appendChild(hit);
+
+      const t = document.createElementNS(svgNS, 'text');
+      t.setAttribute('x', spot.x);
+      t.setAttribute('y', spot.y + 2);
+      t.setAttribute('class', 'shape-text');
+      t.setAttribute('font-size', spot.s);
+      t.textContent = num;
+      g.appendChild(t);
+
+      g.addEventListener('click', () => handleShapeClick(g, num));
+      svg.appendChild(g);
+    });
+
+    wrapper.appendChild(svg);
+    gridContainer.appendChild(wrapper);
+    totalCells = N;
+  }
+
+  function buildStarGrid() { buildPhotoBoard(STAR_SPOTS, ''); }
+  function buildMixGrid()  { buildPhotoBoard(MIX_SPOTS, 'mix-board'); }
+
+  function buildColorNumGrid() {
+    clearGrid();
+    const size = currentNumericSize;
+    totalCells = size * size;
+    gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+    gridEl.style.gap = '2px';
+    const fontSizes = { 3: 42, 4: 34, 5: 28, 6: 24, 7: 20, 8: 17 };
+    const numColors = ['#d94040', '#e6a817', '#2d8a4e', '#1a5fb4', '#c45a1a'];
+    const numbers = shuffle(Array.from({ length: totalCells }, (_, i) => i + 1));
+    numbers.forEach((num, idx) => {
+      const cell = document.createElement('div');
+      cell.className = 'cell borderless';
+      cell.textContent = num;
+      cell.style.fontSize = (fontSizes[size] || 14) + 'px';
+      cell.style.color = numColors[idx % numColors.length];
+      cell.style.fontWeight = '700';
+      cell.style.animationDelay = (idx * 8) + 'ms';
+      cell.addEventListener('click', () => handleClick(cell, num));
+      gridEl.appendChild(cell);
+    });
+  }
+
+  function buildGrid() {
+    if (currentSize === 'mosaic') buildMosaicGrid();
+    else if (currentSize === 'triangles') buildTrianglesGrid();
+    else if (currentSize === 'circles') buildCirclesGrid();
+    else if (currentSize === 'borderless') buildBorderlessGrid();
+    else if (currentSize === 'colorful') buildColorfulGrid();
+    else if (currentSize === 'fonts') buildFontsGrid();
+    else if (currentSize === 'radial') buildRadialGrid();
+    else if (currentSize === 'star') buildStarGrid();
+    else if (currentSize === 'colornum') buildColorNumGrid();
+    else if (currentSize === 'mix') buildMixGrid();
+    else buildNormalGrid();
+  }
+
+  function handleClick(cell, num) {
+    if (!running || cell.classList.contains('done')) return;
+    if (num === currentTarget) {
+      cell.classList.add('done', 'correct-flash');
+      currentTarget++;
+      updateStatus();
+      playTone(660, 0.05);
+      if (currentTarget > totalCells) finish();
+    } else {
+      cell.classList.remove('wrong');
+      void cell.offsetWidth;
+      cell.classList.add('wrong');
+      playTone(180, 0.12, 'sawtooth');
+      setTimeout(() => cell.classList.remove('wrong'), 400);
+    }
+  }
+
+  function handleShapeClick(g, num) {
+    if (!running || g.classList.contains('done')) return;
+    if (num === currentTarget) {
+      g.classList.add('done');
+      currentTarget++;
+      updateStatus();
+      playTone(660, 0.05);
+      if (currentTarget > totalCells) finish();
+    } else {
+      const orig = g.getAttribute('transform') || '';
+      g.setAttribute('transform', `${orig} translate(-5, 0)`);
+      setTimeout(() => {
+        g.setAttribute('transform', `${orig} translate(5, 0)`);
+        setTimeout(() => g.setAttribute('transform', orig), 100);
+      }, 100);
+      playTone(180, 0.12, 'sawtooth');
+    }
+  }
+
+  function updateStatus() {
+    targetEl.textContent = currentTarget > totalCells ? '✓' : currentTarget;
+    progressEl.textContent = `${currentTarget - 1} / ${totalCells}`;
+  }
+
+  function startTimer() {
+    startTime = performance.now();
+    running = true;
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      timerEl.textContent = formatTime((performance.now() - startTime) / 1000);
+    }, 50);
+  }
+  function stopTimer() { running = false; clearInterval(timerInterval); }
+
+  function finish() {
+    stopTimer();
+    const elapsed = (performance.now() - startTime) / 1000;
+    timerEl.textContent = formatTime(elapsed);
+    const prev = records[currentSize];
+    const isNew = !prev || elapsed < prev;
+    if (isNew) { records[currentSize] = elapsed; saveRecords(); renderRecords(); }
+    modalTitle.textContent = isNew ? 'Новый рекорд!' : 'Отлично!';
+    modalTime.textContent = formatTime(elapsed);
+    modalRecord.style.display = isNew ? 'inline-block' : 'none';
+    modalText.textContent = SECRET_MODES.includes(currentSize)
+      ? `${SECRET_NAMES[currentSize]} — уровень пройден!`
+      : `Таблица ${currentSize}×${currentSize} пройдена`;
+    overlay.classList.add('show');
+    playTone(523, 0.1);
+    setTimeout(() => playTone(659, 0.1), 100);
+    setTimeout(() => playTone(784, 0.15), 200);
+  }
+
+  function startGame() {
+    stopTimer();
+    currentTarget = 1;
+    timerEl.textContent = '0.00';
+    buildGrid();
+    updateStatus();
+    setTimeout(() => startTimer(), 400);
+    overlay.classList.remove('show');
+  }
+
+  function resetRecords() {
+    if (!confirm('Сбросить все рекорды?')) return;
+    records = {};
+    saveRecords();
+    renderRecords();
+  }
+
+  let audioCtx = null;
+  function playTone(freq, duration, type = 'sine') {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + duration);
+    } catch(e) {}
+  }
+
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? 'Звук: вкл' : 'Звук: выкл';
+    soundBtn.classList.toggle('muted', !soundOn);
+    if (soundOn) playTone(660, 0.06);
+  });
+
+  sizeGroup.addEventListener('click', (e) => {
+    const btn = e.target.closest('.size-btn');
+    if (!btn) return;
+    sizeGroup.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const v = btn.dataset.size;
+    if (SECRET_MODES.includes(v)) currentSize = v;
+    else { currentNumericSize = parseInt(v, 10); currentSize = currentNumericSize; }
+    startGame();
+  });
+
+  startBtn.addEventListener('click', startGame);
+  resetBtn.addEventListener('click', resetRecords);
+  modalRestart.addEventListener('click', startGame);
+  modalClose.addEventListener('click', () => overlay.classList.remove('show'));
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('show'); });
+
+  renderRecords();
+  startGame();
+})();
+</script>
+</body>
+</html>
