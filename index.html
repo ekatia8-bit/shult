@@ -51,14 +51,10 @@
     body { background-attachment: scroll; }
   }
 
-  /* ===== СНЕГ: два слоя — за игрой и перед игрой ===== */
   #snowBack, #snowFront {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    display: block;
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; display: block;
   }
   #snowBack { z-index: 0; }
   #snowFront { z-index: 60; }
@@ -66,129 +62,68 @@
   ::-webkit-scrollbar { width: 12px; height: 12px; }
   ::-webkit-scrollbar-track { background: rgba(244, 241, 236, 0.35); }
   ::-webkit-scrollbar-thumb {
-    background: var(--accent);
-    border-radius: 8px;
+    background: var(--accent); border-radius: 8px;
     border: 3px solid rgba(244, 241, 236, 0.6);
   }
   ::-webkit-scrollbar-thumb:hover { background: #5a7d6e; }
   html { scrollbar-color: var(--accent) rgba(244, 241, 236, 0.35); scrollbar-width: thin; }
 
   .wrap {
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 32px 20px 60px;
-    min-height: 100%;
-    position: relative;
-    z-index: 1;
+    max-width: 1160px; margin: 0 auto;
+    padding: 32px 20px 60px; min-height: 100%;
+    position: relative; z-index: 1;
   }
 
   header { text-align: center; margin-bottom: 28px; }
-
   header h1 {
-    font-family: 'Bushy', cursive;
-    font-size: 44px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #ffffff;
-    line-height: 1.1;
+    font-family: 'Bushy', cursive; font-size: 44px; font-weight: 700;
+    letter-spacing: 1px; color: #ffffff; line-height: 1.1;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
   }
-
   header p {
-    margin-top: 8px;
-    color: rgba(255, 255, 255, 0.92);
-    font-size: 14px;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+    margin-top: 8px; color: rgba(255,255,255,0.92); font-size: 14px;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.3);
   }
 
   .panel {
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-radius: 16px;
-    padding: 20px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-    margin-bottom: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-radius: 16px; padding: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.5);
   }
-
   .panel-title {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--muted);
-    text-align: center;
-    margin-bottom: 14px;
-    font-weight: 600;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--muted); text-align: center; margin-bottom: 14px; font-weight: 600;
   }
 
-  .mode-grid {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 10px;
-    width: 100%;
-  }
-
+  .mode-grid { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 10px; width: 100%; }
   .size-btn {
-    border: 1px solid var(--card-line);
-    background: var(--card);
-    color: var(--ink);
-    padding: 13px 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
-    text-align: center;
-    white-space: nowrap;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    border: 1px solid var(--card-line); background: var(--card); color: var(--ink);
+    padding: 13px 6px; font-size: 12.5px; font-weight: 600; border-radius: 12px;
+    cursor: pointer; text-align: center; white-space: nowrap; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease, color .18s ease;
   }
-  .size-btn:hover {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(107, 142, 127, 0.18);
-  }
+  .size-btn:hover { background: var(--accent-soft); border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(107,142,127,.18); }
   .size-btn:active { transform: translateY(0); }
-
   .size-btn[data-size="mosaic"], .size-btn[data-size="triangles"], .size-btn[data-size="circles"],
   .size-btn[data-size="borderless"], .size-btn[data-size="colorful"], .size-btn[data-size="fonts"],
   .size-btn[data-size="radial"], .size-btn[data-size="star"], .size-btn[data-size="colornum"],
   .size-btn[data-size="mix"] { color: var(--secret); }
+  .size-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 14px rgba(107,142,127,.35); transform: translateY(-1px); }
 
-  .size-btn.active {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-    box-shadow: 0 4px 14px rgba(107, 142, 127, 0.35);
-    transform: translateY(-1px);
-  }
-
-  .action-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    margin-top: 16px;
-  }
-
+  .action-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
   .action-btn {
     border: none; background: var(--accent); color: white;
-    padding: 11px 26px; font-size: 14px; font-weight: 500;
-    border-radius: 12px; cursor: pointer;
-    transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 3px 10px rgba(107, 142, 127, 0.25);
+    padding: 11px 26px; font-size: 14px; font-weight: 500; border-radius: 12px; cursor: pointer;
+    transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+    box-shadow: 0 3px 10px rgba(107,142,127,.25);
   }
   .action-btn:hover { background: #5a7d6e; }
-  .action-btn:active { transform: scale(0.97); }
-  .action-btn.secondary {
-    background: var(--card); color: var(--ink);
-    border: 1px solid var(--card-line);
-    box-shadow: none;
-  }
-  .action-btn.secondary:hover { background: rgba(233, 229, 222, 0.9); }
+  .action-btn:active { transform: scale(.97); }
+  .action-btn.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--card-line); box-shadow: none; }
+  .action-btn.secondary:hover { background: rgba(233,229,222,.9); }
   .action-btn.muted { background: var(--muted); box-shadow: none; }
 
   .status { display: flex; justify-content: space-around; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -198,56 +133,44 @@
   .status-value.target { color: var(--lavender); }
 
   .grid-wrap { display: flex; justify-content: center; padding: 8px; }
-
-  .grid { display: grid; gap: 6px; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; }
+  .grid { display: grid; gap: 6px; width: 100%; max-width: 560px; aspect-ratio: 1/1; }
 
   .cell {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(4px);
+    background: rgba(255,255,255,.85); backdrop-filter: blur(4px);
     border: 1.5px solid transparent; border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 600; color: var(--ink);
-    cursor: pointer; user-select: none;
-    transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
-    box-shadow: 0 1px 3px rgba(60, 60, 80, 0.04);
-    position: relative; overflow: hidden;
+    font-weight: 600; color: var(--ink); cursor: pointer; user-select: none;
+    transition: transform .12s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
+    box-shadow: 0 1px 3px rgba(60,60,80,.04); position: relative; overflow: hidden;
   }
   .cell:hover { background: var(--accent-soft); transform: translateY(-1px); }
-  .cell.done { background: var(--accent-soft); color: var(--accent); cursor: default; opacity: 0.55; }
+  .cell.done { background: var(--accent-soft); color: var(--accent); cursor: default; opacity: .55; }
   .cell.done:hover { transform: none; }
-  .cell.wrong { animation: shake 0.35s ease; background: #f7e2e2; border-color: var(--error); }
-  .cell.correct-flash { animation: pop 0.35s ease; }
+  .cell.wrong { animation: shake .35s ease; background: #f7e2e2; border-color: var(--error); }
+  .cell.correct-flash { animation: pop .35s ease; }
 
-  .cell.mosaic-1 { background: rgba(253, 251, 247, 0.9); }
-  .cell.mosaic-2 { background: rgba(245, 240, 232, 0.9); }
-  .cell.mosaic-3 { background: rgba(240, 235, 227, 0.9); }
-  .cell.mosaic-4 { background: rgba(237, 231, 220, 0.9); }
-  .cell.mosaic-5 { background: rgba(247, 243, 236, 0.9); }
-  .cell.mosaic-1:hover, .cell.mosaic-2:hover, .cell.mosaic-3:hover,
-  .cell.mosaic-4:hover, .cell.mosaic-5:hover { background: var(--accent-soft); }
-  .cell.mosaic-1.done, .cell.mosaic-2.done, .cell.mosaic-3.done,
-  .cell.mosaic-4.done, .cell.mosaic-5.done { background: var(--accent-soft); opacity: 0.55; }
+  .cell.mosaic-1 { background: rgba(253,251,247,.9); }
+  .cell.mosaic-2 { background: rgba(245,240,232,.9); }
+  .cell.mosaic-3 { background: rgba(240,235,227,.9); }
+  .cell.mosaic-4 { background: rgba(237,231,220,.9); }
+  .cell.mosaic-5 { background: rgba(247,243,236,.9); }
+  .cell.mosaic-1:hover,.cell.mosaic-2:hover,.cell.mosaic-3:hover,.cell.mosaic-4:hover,.cell.mosaic-5:hover { background: var(--accent-soft); }
+  .cell.mosaic-1.done,.cell.mosaic-2.done,.cell.mosaic-3.done,.cell.mosaic-4.done,.cell.mosaic-5.done { background: var(--accent-soft); opacity: .55; }
 
-  .cell.borderless {
-    background: transparent !important; border: none !important;
-    box-shadow: none !important; border-radius: 0; backdrop-filter: none;
-    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.6);
-  }
+  .cell.borderless { background: transparent !important; border: none !important; box-shadow: none !important; border-radius: 0; backdrop-filter: none; text-shadow: 0 1px 4px rgba(255,255,255,.6); }
   .cell.borderless:hover { background: var(--accent-soft) !important; border-radius: 8px; text-shadow: none; }
-  .cell.borderless.done { opacity: 0.3; background: transparent !important; }
+  .cell.borderless.done { opacity: .3; background: transparent !important; }
 
-  .cell.color-1 { background: rgba(253, 226, 228, 0.9); color: #7a2e2e; }
-  .cell.color-2 { background: rgba(226, 240, 203, 0.9); color: #3d5a1e; }
-  .cell.color-3 { background: rgba(189, 224, 254, 0.9); color: #1e3a5a; }
-  .cell.color-4 { background: rgba(255, 214, 165, 0.9); color: #6b4423; }
-  .cell.color-5 { background: rgba(205, 180, 219, 0.9); color: #4a2d5a; }
-  .cell.color-6 { background: rgba(255, 200, 221, 0.9); color: #6b2d4a; }
-  .cell.color-7 { background: rgba(162, 210, 255, 0.9); color: #1e3a5a; }
-  .cell.color-8 { background: rgba(189, 224, 254, 0.9); color: #2d4a6b; }
-  .cell.color-1:hover, .cell.color-2:hover, .cell.color-3:hover, .cell.color-4:hover,
-  .cell.color-5:hover, .cell.color-6:hover, .cell.color-7:hover, .cell.color-8:hover { filter: brightness(0.95); }
-  .cell.color-1.done, .cell.color-2.done, .cell.color-3.done, .cell.color-4.done,
-  .cell.color-5.done, .cell.color-6.done, .cell.color-7.done, .cell.color-8.done { opacity: 0.4; filter: grayscale(0.5); }
+  .cell.color-1 { background: rgba(253,226,228,.9); color: #7a2e2e; }
+  .cell.color-2 { background: rgba(226,240,203,.9); color: #3d5a1e; }
+  .cell.color-3 { background: rgba(189,224,254,.9); color: #1e3a5a; }
+  .cell.color-4 { background: rgba(255,214,165,.9); color: #6b4423; }
+  .cell.color-5 { background: rgba(205,180,219,.9); color: #4a2d5a; }
+  .cell.color-6 { background: rgba(255,200,221,.9); color: #6b2d4a; }
+  .cell.color-7 { background: rgba(162,210,255,.9); color: #1e3a5a; }
+  .cell.color-8 { background: rgba(189,224,254,.9); color: #2d4a6b; }
+  .cell.color-1:hover,.cell.color-2:hover,.cell.color-3:hover,.cell.color-4:hover,.cell.color-5:hover,.cell.color-6:hover,.cell.color-7:hover,.cell.color-8:hover { filter: brightness(.95); }
+  .cell.color-1.done,.cell.color-2.done,.cell.color-3.done,.cell.color-4.done,.cell.color-5.done,.cell.color-6.done,.cell.color-7.done,.cell.color-8.done { opacity: .4; filter: grayscale(.5); }
 
   .font-serif { font-family: Georgia, "Times New Roman", serif; }
   .font-mono { font-family: "Courier New", Courier, monospace; }
@@ -257,139 +180,74 @@
   .font-heavy { font-weight: 900; }
   .font-italic { font-style: italic; }
 
-  .svg-grid { width: 100%; max-width: 560px; aspect-ratio: 1 / 1; position: relative; }
+  .svg-grid { width: 100%; max-width: 560px; aspect-ratio: 1/1; position: relative; }
   .svg-grid svg { width: 100%; height: 100%; display: block; }
-
-  .shape { cursor: pointer; transition: opacity 0.2s ease, filter 0.2s ease; }
-  .shape:hover { filter: brightness(0.92); }
-  .shape.done { opacity: 0.25; cursor: default; pointer-events: none; }
+  .shape { cursor: pointer; transition: opacity .2s ease, filter .2s ease; }
+  .shape:hover { filter: brightness(.92); }
+  .shape.done { opacity: .25; cursor: default; pointer-events: none; }
   .shape-text { pointer-events: none; user-select: none; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 
   .photo-board {
-    max-width: 760px;
-    aspect-ratio: 1024 / 708;
-    background: #ffffff;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+    max-width: 760px; aspect-ratio: 1024/708; background: #ffffff;
+    border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.18);
   }
   .photo-board .board-img {
-    position: absolute; inset: 0;
-    background-image: url('zvez.png');
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
+    position: absolute; inset: 0; background-image: url('zvez.png');
+    background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
   }
   .photo-board.mix-board .board-img { background-image: url('mix.png'); }
   .photo-board svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .photo-board .hit { fill: transparent; transition: fill 0.15s ease; }
-  .photo-board .shape:hover .hit { fill: rgba(107, 142, 127, 0.16); }
+  .photo-board .hit { fill: transparent; transition: fill .15s ease; }
+  .photo-board .shape:hover .hit { fill: rgba(107,142,127,.16); }
   .photo-board .shape:hover .shape-text { fill: var(--accent); }
   .photo-board .shape.done { opacity: 1; pointer-events: none; }
-  .photo-board .shape.done .hit { fill: rgba(107, 142, 127, 0.22); }
-  .photo-board .shape.done .shape-text { fill: var(--accent); opacity: 0.45; text-decoration: line-through; }
+  .photo-board .shape.done .hit { fill: rgba(107,142,127,.22); }
+  .photo-board .shape.done .shape-text { fill: var(--accent); opacity: .45; text-decoration: line-through; }
   .photo-board .shape-text { fill: #1c1c22; font-family: Georgia, "Times New Roman", serif; }
 
   .mix-board .shape-text {
-    fill: #14141a;
-    stroke: rgba(255, 255, 255, 0.92);
-    stroke-width: 3.5;
-    paint-order: stroke;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-weight: 800;
+    fill: #14141a; stroke: rgba(255,255,255,.92); stroke-width: 3.5; paint-order: stroke;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 800;
   }
-  .mix-board .shape:hover .hit { fill: rgba(255, 255, 255, 0.28); }
+  .mix-board .shape:hover .hit { fill: rgba(255,255,255,.28); }
   .mix-board .shape:hover .shape-text { fill: #000; }
-  .mix-board .shape.done .hit { fill: rgba(255, 255, 255, 0.45); }
-  .mix-board .shape.done .shape-text {
-    fill: #ffffff;
-    stroke: rgba(0, 0, 0, 0.35);
-    opacity: 0.9;
-    text-decoration: line-through;
-  }
+  .mix-board .shape.done .hit { fill: rgba(255,255,255,.45); }
+  .mix-board .shape.done .shape-text { fill: #fff; stroke: rgba(0,0,0,.35); opacity: .9; text-decoration: line-through; }
 
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-4px); }
-    40% { transform: translateX(4px); }
-    60% { transform: translateX(-3px); }
-    80% { transform: translateX(3px); }
-  }
-  @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
-  @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
-  .cell, .shape { animation: fadeIn 0.3s ease backwards; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-4px)} 40%{transform:translateX(4px)} 60%{transform:translateX(-3px)} 80%{transform:translateX(3px)} }
+  @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.08)} 100%{transform:scale(1)} }
+  @keyframes fadeIn { from{opacity:0;transform:scale(.9)} to{opacity:1;transform:scale(1)} }
+  .cell, .shape { animation: fadeIn .3s ease backwards; }
 
-  .records {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .record {
-    background: var(--card);
-    border: 1px solid rgba(213, 208, 200, 0.35);
-    border-radius: 12px;
-    padding: 12px 6px;
-    text-align: center;
-    min-width: 0;
-  }
-  .record-size {
-    font-size: 11.5px;
-    color: var(--muted);
-    margin-bottom: 6px;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .records { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 10px; }
+  .record { background: var(--card); border: 1px solid rgba(213,208,200,.35); border-radius: 12px; padding: 12px 6px; text-align: center; min-width: 0; }
+  .record-size { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .record-time { font-size: 17px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
   .record-time.empty { color: var(--muted); font-weight: 400; font-size: 14px; }
   .record.secret-record .record-size { color: var(--secret); }
   .record.secret-record .record-time { color: var(--secret); }
 
-  .hint {
-    text-align: center; color: rgba(255, 255, 255, 0.92);
-    font-size: 13px; margin-top: 16px; line-height: 1.6;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
-  }
-  .hint strong { color: #ffffff; font-weight: 500; }
+  .hint { text-align: center; color: rgba(255,255,255,.92); font-size: 13px; margin-top: 16px; line-height: 1.6; text-shadow: 0 1px 6px rgba(0,0,0,.3); }
+  .hint strong { color: #fff; font-weight: 500; }
   .hint .snow-tip {
-    display: inline-block;
-    margin-top: 6px;
-    padding: 5px 14px;
-    border-radius: 999px;
-    background: rgba(234, 246, 255, 0.16);
-    border: 1px solid rgba(234, 246, 255, 0.4);
-    color: #eaf6ff;
-    font-size: 12.5px;
-    backdrop-filter: blur(4px);
+    display: inline-block; margin-top: 6px; padding: 5px 14px; border-radius: 999px;
+    background: rgba(234,246,255,.16); border: 1px solid rgba(234,246,255,.4);
+    color: #eaf6ff; font-size: 12.5px; backdrop-filter: blur(4px);
   }
 
   .overlay {
-    position: fixed; inset: 0;
-    background: rgba(40, 40, 50, 0.4);
-    backdrop-filter: blur(6px);
-    display: none; align-items: center; justify-content: center;
+    position: fixed; inset: 0; background: rgba(40,40,50,.4);
+    backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center;
     z-index: 100; padding: 20px;
   }
-  .overlay.show { display: flex; animation: fadeIn 0.25s ease; }
-  .modal {
-    background: var(--surface); border-radius: 20px;
-    padding: 32px 28px; text-align: center;
-    max-width: 380px; width: 100%;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-  }
+  .overlay.show { display: flex; animation: fadeIn .25s ease; }
+  .modal { background: var(--surface); border-radius: 20px; padding: 32px 28px; text-align: center; max-width: 380px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.15); }
   .modal h2 { font-size: 22px; margin-bottom: 8px; }
   .modal .big-time { font-size: 42px; font-weight: 700; color: var(--accent); margin: 16px 0; font-variant-numeric: tabular-nums; }
-  .modal .new-record {
-    display: inline-block; background: var(--lavender-soft); color: var(--lavender);
-    padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; margin-bottom: 16px;
-  }
+  .modal .new-record { display: inline-block; background: var(--lavender-soft); color: var(--lavender); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; margin-bottom: 16px; }
   .modal-actions { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
 
-  @media (max-width: 900px) {
-    .mode-grid, .records { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  }
-
+  @media (max-width: 900px) { .mode-grid, .records { grid-template-columns: repeat(4, minmax(0,1fr)); } }
   @media (max-width: 520px) {
     header h1 { font-size: 32px; }
     .status-value { font-size: 22px; }
@@ -444,18 +302,9 @@
 
     <div class="panel">
       <div class="status">
-        <div class="status-item">
-          <div class="status-label">Время</div>
-          <div class="status-value" id="timer">0.00</div>
-        </div>
-        <div class="status-item">
-          <div class="status-label">Искомое число</div>
-          <div class="status-value target" id="target">—</div>
-        </div>
-        <div class="status-item">
-          <div class="status-label">Прогресс</div>
-          <div class="status-value" id="progress">0 / 0</div>
-        </div>
+        <div class="status-item"><div class="status-label">Время</div><div class="status-value" id="timer">0.00</div></div>
+        <div class="status-item"><div class="status-label">Искомое число</div><div class="status-value target" id="target">—</div></div>
+        <div class="status-item"><div class="status-label">Прогресс</div><div class="status-value" id="progress">0 / 0</div></div>
       </div>
     </div>
 
@@ -492,8 +341,8 @@
 <script>
 (function() {
   const SIZES = [3, 4, 5, 6, 7, 8];
-  const SECRET_MODES = ['mosaic', 'triangles', 'circles', 'borderless', 'colorful', 'fonts', 'radial', 'star', 'colornum', 'mix'];
-  const STORAGE_KEY = 'schulte_records_v13';
+  const SECRET_MODES = ['mosaic','triangles','circles','borderless','colorful','fonts','radial','star','colornum','mix'];
+  const STORAGE_KEY = 'schulte_records_v14';
 
   const gridEl = document.getElementById('grid');
   const gridContainer = document.getElementById('gridContainer');
@@ -513,926 +362,412 @@
   const modalRestart = document.getElementById('modalRestart');
   const modalClose = document.getElementById('modalClose');
 
-  let currentSize = 5;
-  let currentNumericSize = 5;
-  let currentTarget = 1;
-  let totalCells = 25;
-  let startTime = 0;
-  let timerInterval = null;
-  let running = false;
-  let soundOn = true;
+  let currentSize = 5, currentNumericSize = 5, currentTarget = 1, totalCells = 25;
+  let startTime = 0, timerInterval = null, running = false, soundOn = true;
   let records = loadRecords();
 
   const SECRET_NAMES = {
-    mosaic: 'Мозаика', triangles: 'Треуг.', circles: 'Круги', borderless: 'Чисто',
-    colorful: 'Цвет', fonts: 'Шрифт', radial: 'Сектора', star: 'Звезда',
-    colornum: 'Яркие', mix: 'Микс'
+    mosaic:'Мозаика', triangles:'Треуг.', circles:'Круги', borderless:'Чисто',
+    colorful:'Цвет', fonts:'Шрифт', radial:'Сектора', star:'Звезда', colornum:'Яркие', mix:'Микс'
   };
 
   const STAR_SPOTS = [
-    { x: 100, y: 140, s: 32 }, { x: 300, y: 110, s: 44 }, { x: 512, y: 44, s: 26 },
-    { x: 724, y: 110, s: 44 }, { x: 925, y: 140, s: 32 }, { x: 450, y: 250, s: 28 },
-    { x: 575, y: 250, s: 28 }, { x: 145, y: 300, s: 42 }, { x: 145, y: 440, s: 42 },
-    { x: 880, y: 300, s: 42 }, { x: 880, y: 440, s: 42 }, { x: 360, y: 318, s: 24 },
-    { x: 665, y: 318, s: 24 }, { x: 360, y: 420, s: 24 }, { x: 665, y: 420, s: 24 },
-    { x: 512, y: 370, s: 22 }, { x: 512, y: 470, s: 26 }, { x: 465, y: 560, s: 24 },
-    { x: 560, y: 560, s: 24 }, { x: 512, y: 650, s: 26 }, { x: 262, y: 597, s: 18 },
-    { x: 344, y: 597, s: 18 }, { x: 262, y: 650, s: 18 }, { x: 344, y: 650, s: 18 },
-    { x: 681, y: 597, s: 18 }, { x: 763, y: 597, s: 18 }, { x: 681, y: 650, s: 18 },
-    { x: 763, y: 650, s: 18 }, { x: 140, y: 565, s: 26 }, { x: 370, y: 686, s: 20 },
-    { x: 884, y: 565, s: 26 }, { x: 657, y: 686, s: 20 }, { x: 120, y: 668, s: 24 },
-    { x: 904, y: 668, s: 24 }, { x: 430, y: 150, s: 26 }
+    {x:100,y:140,s:32},{x:300,y:110,s:44},{x:512,y:44,s:26},{x:724,y:110,s:44},{x:925,y:140,s:32},
+    {x:450,y:250,s:28},{x:575,y:250,s:28},{x:145,y:300,s:42},{x:145,y:440,s:42},{x:880,y:300,s:42},
+    {x:880,y:440,s:42},{x:360,y:318,s:24},{x:665,y:318,s:24},{x:360,y:420,s:24},{x:665,y:420,s:24},
+    {x:512,y:370,s:22},{x:512,y:470,s:26},{x:465,y:560,s:24},{x:560,y:560,s:24},{x:512,y:650,s:26},
+    {x:262,y:597,s:18},{x:344,y:597,s:18},{x:262,y:650,s:18},{x:344,y:650,s:18},{x:681,y:597,s:18},
+    {x:763,y:597,s:18},{x:681,y:650,s:18},{x:763,y:650,s:18},{x:140,y:565,s:26},{x:370,y:686,s:20},
+    {x:884,y:565,s:26},{x:657,y:686,s:20},{x:120,y:668,s:24},{x:904,y:668,s:24},{x:430,y:150,s:26}
   ];
 
   const MIX_SPOTS = [
-    { x: 240, y: 55,  s: 30 }, { x: 295, y: 115, s: 22 }, { x: 372, y: 60,  s: 24 },
-    { x: 470, y: 50,  s: 24 }, { x: 575, y: 55,  s: 26 }, { x: 655, y: 90,  s: 20 },
-    { x: 770, y: 55,  s: 28 }, { x: 795, y: 140, s: 24 }, { x: 372, y: 155, s: 18 },
-    { x: 470, y: 150, s: 22 }, { x: 555, y: 150, s: 24 }, { x: 630, y: 185, s: 16 },
-    { x: 220, y: 170, s: 24 }, { x: 372, y: 240, s: 22 }, { x: 250, y: 242, s: 18 },
-    { x: 795, y: 215, s: 22 }, { x: 700, y: 225, s: 22 }, { x: 480, y: 265, s: 24 },
-    { x: 575, y: 300, s: 26 }, { x: 760, y: 300, s: 22 }, { x: 840, y: 300, s: 20 },
-    { x: 230, y: 320, s: 26 }, { x: 390, y: 335, s: 24 }, { x: 620, y: 380, s: 26 },
-    { x: 500, y: 380, s: 24 }, { x: 710, y: 380, s: 20 }, { x: 795, y: 360, s: 20 },
-    { x: 200, y: 430, s: 24 }, { x: 310, y: 420, s: 24 }, { x: 420, y: 470, s: 22 },
-    { x: 560, y: 460, s: 22 }, { x: 490, y: 520, s: 24 }, { x: 655, y: 470, s: 22 },
-    { x: 755, y: 435, s: 20 }, { x: 810, y: 460, s: 20 }, { x: 225, y: 550, s: 24 },
-    { x: 335, y: 525, s: 18 }, { x: 665, y: 540, s: 20 }, { x: 200, y: 620, s: 24 },
-    { x: 305, y: 650, s: 24 }, { x: 460, y: 620, s: 24 }, { x: 585, y: 560, s: 22 },
-    { x: 700, y: 610, s: 22 }, { x: 790, y: 600, s: 26 }, { x: 800, y: 660, s: 22 },
-    { x: 510, y: 650, s: 22 }, { x: 400, y: 680, s: 20 }, { x: 720, y: 680, s: 16 }
+    {x:238,y:56,s:30},{x:293,y:118,s:22},{x:372,y:60,s:24},{x:470,y:50,s:24},{x:576,y:54,s:26},
+    {x:654,y:92,s:20},{x:772,y:54,s:28},{x:796,y:140,s:24},{x:372,y:156,s:18},{x:470,y:150,s:22},
+    {x:556,y:150,s:24},{x:628,y:186,s:16},{x:214,y:170,s:24},{x:372,y:240,s:22},{x:252,y:240,s:18},
+    {x:796,y:214,s:22},{x:702,y:228,s:22},{x:482,y:262,s:24},{x:578,y:300,s:26},{x:766,y:298,s:22},
+    {x:830,y:300,s:20},{x:228,y:318,s:26},{x:392,y:336,s:24},{x:622,y:382,s:26},{x:502,y:378,s:24},
+    {x:712,y:382,s:20},{x:800,y:352,s:20},{x:198,y:428,s:24},{x:306,y:418,s:24},{x:424,y:468,s:22},
+    {x:562,y:458,s:22},{x:492,y:518,s:24},{x:662,y:468,s:22},{x:760,y:432,s:20},{x:818,y:458,s:20},
+    {x:224,y:548,s:24},{x:334,y:524,s:18},{x:672,y:534,s:20},{x:198,y:618,s:24},{x:303,y:648,s:24},
+    {x:462,y:616,s:24},{x:592,y:556,s:22},{x:706,y:608,s:22},{x:792,y:598,s:26},{x:806,y:660,s:22},
+    {x:512,y:652,s:22},{x:400,y:676,s:20},{x:722,y:676,s:16}
   ];
 
-  function loadRecords() {
-    try {
-      const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (data && typeof data === 'object') return data;
-    } catch(e) {}
-    return {};
-  }
-  function saveRecords() { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+  function loadRecords(){ try{ const d=JSON.parse(localStorage.getItem(STORAGE_KEY)); if(d&&typeof d==='object')return d; }catch(e){} return {}; }
+  function saveRecords(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
 
-  function renderRecords() {
-    recordsEl.innerHTML = '';
-    SIZES.forEach(size => {
-      const div = document.createElement('div');
-      div.className = 'record';
-      const time = records[size];
-      div.innerHTML = `
-        <div class="record-size">${size}×${size}</div>
-        <div class="record-time ${time ? '' : 'empty'}">${time ? formatTime(time) : '—'}</div>`;
+  function renderRecords(){
+    recordsEl.innerHTML='';
+    SIZES.forEach(size=>{
+      const div=document.createElement('div'); div.className='record'; const t=records[size];
+      div.innerHTML=`<div class="record-size">${size}×${size}</div><div class="record-time ${t?'':'empty'}">${t?formatTime(t):'—'}</div>`;
       recordsEl.appendChild(div);
     });
-    SECRET_MODES.forEach(mode => {
-      const div = document.createElement('div');
-      div.className = 'record secret-record';
-      const time = records[mode];
-      div.innerHTML = `
-        <div class="record-size">${SECRET_NAMES[mode]}</div>
-        <div class="record-time ${time ? '' : 'empty'}">${time ? formatTime(time) : '—'}</div>`;
+    SECRET_MODES.forEach(m=>{
+      const div=document.createElement('div'); div.className='record secret-record'; const t=records[m];
+      div.innerHTML=`<div class="record-size">${SECRET_NAMES[m]}</div><div class="record-time ${t?'':'empty'}">${t?formatTime(t):'—'}</div>`;
       recordsEl.appendChild(div);
     });
   }
 
-  function formatTime(sec) {
-    if (sec < 60) return sec.toFixed(2);
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return `${m}:${s.toFixed(2).padStart(5, '0')}`;
+  function formatTime(sec){ if(sec<60)return sec.toFixed(2); const m=Math.floor(sec/60),s=sec%60; return `${m}:${s.toFixed(2).padStart(5,'0')}`; }
+  function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+  function clearGrid(){
+    gridEl.innerHTML=''; gridEl.style.display=''; gridEl.className='grid'; gridEl.style='';
+    const ex=gridContainer.querySelector('.svg-grid'); if(ex)ex.remove();
   }
 
-  function shuffle(arr) {
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-  }
-
-  function clearGrid() {
-    gridEl.innerHTML = '';
-    gridEl.style.display = '';
-    gridEl.className = 'grid';
-    gridEl.style = '';
-    const existing = gridContainer.querySelector('.svg-grid');
-    if (existing) existing.remove();
-  }
-
-  function buildNormalGrid() {
+  function buildNormalGrid(){
     clearGrid();
-    totalCells = currentNumericSize * currentNumericSize;
-    gridEl.style.gridTemplateColumns = `repeat(${currentNumericSize}, 1fr)`;
-    const fontSizes = { 3: 36, 4: 28, 5: 22, 6: 18, 7: 15, 8: 13 };
-    const fontSize = fontSizes[currentNumericSize] || 14;
-    const numbers = shuffle(Array.from({ length: totalCells }, (_, i) => i + 1));
-    numbers.forEach((num, idx) => {
-      const cell = document.createElement('div');
-      cell.className = 'cell';
-      cell.textContent = num;
-      cell.style.fontSize = fontSize + 'px';
-      cell.style.animationDelay = (idx * 8) + 'ms';
-      cell.addEventListener('click', () => handleClick(cell, num));
-      gridEl.appendChild(cell);
+    totalCells=currentNumericSize*currentNumericSize;
+    gridEl.style.gridTemplateColumns=`repeat(${currentNumericSize},1fr)`;
+    const fs={3:36,4:28,5:22,6:18,7:15,8:13}[currentNumericSize]||14;
+    const nums=shuffle(Array.from({length:totalCells},(_,i)=>i+1));
+    nums.forEach((n,i)=>{
+      const c=document.createElement('div'); c.className='cell'; c.textContent=n;
+      c.style.fontSize=fs+'px'; c.style.animationDelay=(i*8)+'ms';
+      c.addEventListener('click',()=>handleClick(c,n)); gridEl.appendChild(c);
     });
   }
 
-  function generateMosaic() {
-    const GRID = 6;
-    const occupied = Array.from({ length: GRID }, () => Array(GRID).fill(false));
-    const blocks = [];
-    const blockSizes = [[1,1],[1,1],[1,1],[1,1],[1,2],[1,2],[2,1],[2,1],[2,2]];
-    for (let r = 0; r < GRID; r++) {
-      for (let c = 0; c < GRID; c++) {
-        if (occupied[r][c]) continue;
-        const sizes = shuffle([...blockSizes]);
-        let placed = false;
-        for (const [h, w] of sizes) {
-          if (r + h > GRID || c + w > GRID) continue;
-          let fits = true;
-          for (let dr = 0; dr < h && fits; dr++)
-            for (let dc = 0; dc < w && fits; dc++)
-              if (occupied[r + dr][c + dc]) fits = false;
-          if (fits) {
-            for (let dr = 0; dr < h; dr++)
-              for (let dc = 0; dc < w; dc++) occupied[r + dr][c + dc] = true;
-            blocks.push({ r, c, h, w }); placed = true; break;
-          }
-        }
-        if (!placed) { occupied[r][c] = true; blocks.push({ r, c, h: 1, w: 1 }); }
+  function generateMosaic(){
+    const G=6, occ=Array.from({length:G},()=>Array(G).fill(false)), blocks=[];
+    const sizes=[[1,1],[1,1],[1,1],[1,1],[1,2],[1,2],[2,1],[2,1],[2,2]];
+    for(let r=0;r<G;r++)for(let c=0;c<G;c++){
+      if(occ[r][c])continue;
+      const opts=shuffle([...sizes]); let placed=false;
+      for(const [h,w] of opts){
+        if(r+h>G||c+w>G)continue;
+        let fits=true;
+        for(let dr=0;dr<h&&fits;dr++)for(let dc=0;dc<w&&fits;dc++)if(occ[r+dr][c+dc])fits=false;
+        if(fits){ for(let dr=0;dr<h;dr++)for(let dc=0;dc<w;dc++)occ[r+dr][c+dc]=true; blocks.push({r,c,h,w}); placed=true; break; }
       }
+      if(!placed){ occ[r][c]=true; blocks.push({r,c,h:1,w:1}); }
     }
     return blocks;
   }
 
-  function buildMosaicGrid() {
+  function buildMosaicGrid(){
     clearGrid();
-    const blocks = generateMosaic();
-    totalCells = blocks.length;
-    gridEl.style.gridTemplateColumns = 'repeat(6, 1fr)';
-    gridEl.style.gridTemplateRows = 'repeat(6, 1fr)';
-    const numbers = shuffle(Array.from({ length: totalCells }, (_, i) => i + 1));
-    blocks.forEach((block, idx) => {
-      const cell = document.createElement('div');
-      cell.className = 'cell mosaic-' + ((idx % 5) + 1);
-      cell.textContent = numbers[idx];
-      cell.style.gridColumn = `${block.c + 1} / span ${block.w}`;
-      cell.style.gridRow = `${block.r + 1} / span ${block.h}`;
-      cell.style.fontSize = Math.round(20 * Math.sqrt(block.h * block.w)) + 'px';
-      cell.style.animationDelay = (idx * 15) + 'ms';
-      cell.addEventListener('click', () => handleClick(cell, numbers[idx]));
-      gridEl.appendChild(cell);
+    const blocks=generateMosaic(); totalCells=blocks.length;
+    gridEl.style.gridTemplateColumns='repeat(6,1fr)'; gridEl.style.gridTemplateRows='repeat(6,1fr)';
+    const nums=shuffle(Array.from({length:totalCells},(_,i)=>i+1));
+    blocks.forEach((b,i)=>{
+      const c=document.createElement('div'); c.className='cell mosaic-'+((i%5)+1); c.textContent=nums[i];
+      c.style.gridColumn=`${b.c+1} / span ${b.w}`; c.style.gridRow=`${b.r+1} / span ${b.h}`;
+      c.style.fontSize=Math.round(20*Math.sqrt(b.h*b.w))+'px'; c.style.animationDelay=(i*15)+'ms';
+      c.addEventListener('click',()=>handleClick(c,nums[i])); gridEl.appendChild(c);
     });
   }
 
-  function makeSvg() {
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('viewBox', '0 0 500 500');
-    return { svgNS, svg };
-  }
+  function makeSvg(){ const ns='http://www.w3.org/2000/svg'; const s=document.createElementNS(ns,'svg'); s.setAttribute('viewBox','0 0 500 500'); return {ns,s}; }
+  function finishSvgBoard(s,count){ const w=document.createElement('div'); w.className='svg-grid'; w.appendChild(s); gridContainer.appendChild(w); totalCells=count; }
 
-  function finishSvgBoard(svg, count) {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'svg-grid';
-    wrapper.appendChild(svg);
-    gridContainer.appendChild(wrapper);
-    totalCells = count;
-  }
-
-  function buildTrianglesGrid() {
-    clearGrid();
-    gridEl.style.display = 'none';
-    const { svgNS, svg } = makeSvg();
-    const N = 25, GRID = 5, cellSize = 500 / GRID;
-    const colors = ['#d4c5f0','#f5c6c6','#c6e0f5','#f5d9c6','#e0c6f5','#c6f5d9','#f5c6e0','#c6d9f5','#f5e6c6','#d9f5c6','#e8d5f5','#f5d5d5','#d5e8f5','#f5e0d5','#e0d5f5','#d5f5e0','#f5d5e0','#d5e0f5','#f5edd5','#e0f5d5','#c9b8e8','#e8b8b8','#b8d0e8','#e8d0b8','#d0b8e8'];
-    const positions = [];
-    for (let i = 0; i < N; i++) {
-      const row = Math.floor(i / GRID), col = i % GRID;
-      const bx = col * cellSize + cellSize / 2, by = row * cellSize + cellSize / 2;
-      positions.push({
-        x: Math.max(40, Math.min(460, bx + (Math.random() - 0.5) * cellSize * 0.5)),
-        y: Math.max(40, Math.min(460, by + (Math.random() - 0.5) * cellSize * 0.5))
-      });
+  function buildTrianglesGrid(){
+    clearGrid(); gridEl.style.display='none';
+    const {ns,s}=makeSvg(); const N=25,G=5,cs=500/G;
+    const colors=['#d4c5f0','#f5c6c6','#c6e0f5','#f5d9c6','#e0c6f5','#c6f5d9','#f5c6e0','#c6d9f5','#f5e6c6','#d9f5c6','#e8d5f5','#f5d5d5','#d5e8f5','#f5e0d5','#e0d5f5','#d5f5e0','#f5d5e0','#d5e0f5','#f5edd5','#e0f5d5','#c9b8e8','#e8b8b8','#b8d0e8','#e8d0b8','#d0b8e8'];
+    const pos=[];
+    for(let i=0;i<N;i++){ const r=Math.floor(i/G),c=i%G; const bx=c*cs+cs/2,by=r*cs+cs/2;
+      pos.push({x:Math.max(40,Math.min(460,bx+(Math.random()-.5)*cs*.5)),y:Math.max(40,Math.min(460,by+(Math.random()-.5)*cs*.5))}); }
+    const sh=shuffle([...pos]); const nums=shuffle(Array.from({length:N},(_,i)=>i+1));
+    for(let i=0;i<N;i++){
+      const cx=sh[i].x,cy=sh[i].y,size=55+Math.random()*25,rad=(Math.random()*360-90)*Math.PI/180,r=size/2,pts=[];
+      for(let k=0;k<3;k++){const a=rad+k*2*Math.PI/3;pts.push(`${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}`);}
+      const p=document.createElementNS(ns,'polygon'); p.setAttribute('points',pts.join(' '));
+      p.setAttribute('fill',colors[i%colors.length]); p.setAttribute('stroke','#2b2b33'); p.setAttribute('stroke-width','1.5');
+      p.setAttribute('stroke-linejoin','round'); p.setAttribute('opacity','0.88');
+      const g=document.createElementNS(ns,'g'); g.classList.add('shape'); g.style.animationDelay=(i*15)+'ms'; g.appendChild(p);
+      const t=document.createElementNS(ns,'text'); t.setAttribute('x',cx); t.setAttribute('y',cy+1);
+      t.setAttribute('class','shape-text'); t.setAttribute('font-size','20'); t.setAttribute('fill','#2b2b33'); t.textContent=nums[i];
+      g.appendChild(t); g.addEventListener('click',()=>handleShapeClick(g,nums[i])); s.appendChild(g);
     }
-    const shuffled = shuffle([...positions]);
-    const numbers = shuffle(Array.from({ length: N }, (_, i) => i + 1));
-    for (let i = 0; i < N; i++) {
-      const cx = shuffled[i].x, cy = shuffled[i].y;
-      const size = 55 + Math.random() * 25;
-      const rad = (Math.random() * 360 - 90) * Math.PI / 180;
-      const r = size / 2;
-      const pts = [];
-      for (let k = 0; k < 3; k++) {
-        const a = rad + k * 2 * Math.PI / 3;
-        pts.push(`${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`);
-      }
-      const poly = document.createElementNS(svgNS, 'polygon');
-      poly.setAttribute('points', pts.join(' '));
-      poly.setAttribute('fill', colors[i % colors.length]);
-      poly.setAttribute('stroke', '#2b2b33');
-      poly.setAttribute('stroke-width', '1.5');
-      poly.setAttribute('stroke-linejoin', 'round');
-      poly.setAttribute('opacity', '0.88');
-      const g = document.createElementNS(svgNS, 'g');
-      g.classList.add('shape');
-      g.style.animationDelay = (i * 15) + 'ms';
-      g.appendChild(poly);
-      const t = document.createElementNS(svgNS, 'text');
-      t.setAttribute('x', cx); t.setAttribute('y', cy + 1);
-      t.setAttribute('class', 'shape-text'); t.setAttribute('font-size', '20');
-      t.setAttribute('fill', '#2b2b33'); t.textContent = numbers[i];
-      g.appendChild(t);
-      g.addEventListener('click', () => handleShapeClick(g, numbers[i]));
-      svg.appendChild(g);
+    finishSvgBoard(s,N);
+  }
+
+  function buildCirclesGrid(){
+    clearGrid(); gridEl.style.display='none';
+    const {ns,s}=makeSvg(); const N=25,circles=[];
+    const colors=['#fde2e4','#e2f0cb','#bde0fe','#ffd6a5','#cdb4db','#ffc8dd','#a2d2ff','#d4e7c5','#f5e6cc','#e6e0f2','#ffd3b6','#d5aaff'];
+    let att=0;
+    while(circles.length<N&&att<5000){ att++;
+      const r=20+Math.random()*35,x=r+Math.random()*(500-2*r),y=r+Math.random()*(500-2*r);
+      let ok=true; for(const c of circles){ if(Math.hypot(x-c.x,y-c.y)<r+c.r+3){ok=false;break;} }
+      if(ok)circles.push({x,y,r});
     }
-    finishSvgBoard(svg, N);
-  }
-
-  function buildCirclesGrid() {
-    clearGrid();
-    gridEl.style.display = 'none';
-    const { svgNS, svg } = makeSvg();
-    const N = 25;
-    const circles = [];
-    const colors = ['#fde2e4','#e2f0cb','#bde0fe','#ffd6a5','#cdb4db','#ffc8dd','#a2d2ff','#d4e7c5','#f5e6cc','#e6e0f2','#ffd3b6','#d5aaff'];
-    let attempts = 0;
-    while (circles.length < N && attempts < 5000) {
-      attempts++;
-      const r = 20 + Math.random() * 35;
-      const x = r + Math.random() * (500 - 2 * r);
-      const y = r + Math.random() * (500 - 2 * r);
-      let ok = true;
-      for (const c of circles) {
-        if (Math.hypot(x - c.x, y - c.y) < r + c.r + 3) { ok = false; break; }
-      }
-      if (ok) circles.push({ x, y, r });
-    }
-    while (circles.length < N) {
-      const i = circles.length;
-      circles.push({ x: (i % 5) * 100 + 50, y: Math.floor(i / 5) * 100 + 50, r: 35 });
-    }
-    const numbers = shuffle(Array.from({ length: N }, (_, i) => i + 1));
-    circles.forEach((c, i) => {
-      const g = document.createElementNS(svgNS, 'g');
-      g.classList.add('shape');
-      g.style.animationDelay = (i * 20) + 'ms';
-      const cir = document.createElementNS(svgNS, 'circle');
-      cir.setAttribute('cx', c.x); cir.setAttribute('cy', c.y); cir.setAttribute('r', c.r);
-      cir.setAttribute('fill', colors[i % colors.length]);
-      cir.setAttribute('stroke', '#2b2b33'); cir.setAttribute('stroke-width', '1.5');
-      const t = document.createElementNS(svgNS, 'text');
-      t.setAttribute('x', c.x); t.setAttribute('y', c.y + 1);
-      t.setAttribute('class', 'shape-text');
-      t.setAttribute('font-size', Math.round(12 + c.r * 0.4));
-      t.setAttribute('fill', '#2b2b33'); t.textContent = numbers[i];
-      g.appendChild(cir); g.appendChild(t);
-      g.addEventListener('click', () => handleShapeClick(g, numbers[i]));
-      svg.appendChild(g);
+    while(circles.length<N){ const i=circles.length; circles.push({x:(i%5)*100+50,y:Math.floor(i/5)*100+50,r:35}); }
+    const nums=shuffle(Array.from({length:N},(_,i)=>i+1));
+    circles.forEach((c,i)=>{
+      const g=document.createElementNS(ns,'g'); g.classList.add('shape'); g.style.animationDelay=(i*20)+'ms';
+      const cir=document.createElementNS(ns,'circle'); cir.setAttribute('cx',c.x); cir.setAttribute('cy',c.y); cir.setAttribute('r',c.r);
+      cir.setAttribute('fill',colors[i%colors.length]); cir.setAttribute('stroke','#2b2b33'); cir.setAttribute('stroke-width','1.5');
+      const t=document.createElementNS(ns,'text'); t.setAttribute('x',c.x); t.setAttribute('y',c.y+1);
+      t.setAttribute('class','shape-text'); t.setAttribute('font-size',Math.round(12+c.r*.4)); t.setAttribute('fill','#2b2b33'); t.textContent=nums[i];
+      g.appendChild(cir); g.appendChild(t); g.addEventListener('click',()=>handleShapeClick(g,nums[i])); s.appendChild(g);
     });
-    finishSvgBoard(svg, N);
+    finishSvgBoard(s,N);
   }
 
-  function buildBorderlessGrid() {
-    clearGrid();
-    const size = currentNumericSize;
-    totalCells = size * size;
-    gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
-    gridEl.style.gap = '2px';
-    const fontSizes = { 3: 40, 4: 32, 5: 26, 6: 22, 7: 18, 8: 15 };
-    const numbers = shuffle(Array.from({ length: totalCells }, (_, i) => i + 1));
-    numbers.forEach((num, idx) => {
-      const cell = document.createElement('div');
-      cell.className = 'cell borderless';
-      cell.textContent = num;
-      cell.style.fontSize = (fontSizes[size] || 14) + 'px';
-      cell.style.animationDelay = (idx * 8) + 'ms';
-      cell.addEventListener('click', () => handleClick(cell, num));
-      gridEl.appendChild(cell);
-    });
+  function buildBorderlessGrid(){
+    clearGrid(); const size=currentNumericSize; totalCells=size*size;
+    gridEl.style.gridTemplateColumns=`repeat(${size},1fr)`; gridEl.style.gap='2px';
+    const fs={3:40,4:32,5:26,6:22,7:18,8:15}[size]||14;
+    const nums=shuffle(Array.from({length:totalCells},(_,i)=>i+1));
+    nums.forEach((n,i)=>{ const c=document.createElement('div'); c.className='cell borderless'; c.textContent=n;
+      c.style.fontSize=fs+'px'; c.style.animationDelay=(i*8)+'ms'; c.addEventListener('click',()=>handleClick(c,n)); gridEl.appendChild(c); });
   }
 
-  function buildColorfulGrid() {
-    clearGrid();
-    gridEl.style.gridTemplateColumns = 'repeat(6, 1fr)';
-    gridEl.style.gridTemplateRows = 'repeat(6, 1fr)';
-    gridEl.style.gap = '5px';
-    const blocks = generateMosaic();
-    totalCells = blocks.length;
-    const numbers = shuffle(Array.from({ length: totalCells }, (_, i) => i + 1));
-    blocks.forEach((block, idx) => {
-      const cell = document.createElement('div');
-      cell.className = 'cell color-' + ((idx % 8) + 1);
-      cell.textContent = numbers[idx];
-      cell.style.gridColumn = `${block.c + 1} / span ${block.w}`;
-      cell.style.gridRow = `${block.r + 1} / span ${block.h}`;
-      cell.style.fontSize = Math.round(18 * Math.sqrt(block.h * block.w)) + 'px';
-      cell.style.animationDelay = (idx * 15) + 'ms';
-      cell.addEventListener('click', () => handleClick(cell, numbers[idx]));
-      gridEl.appendChild(cell);
-    });
+  function buildColorfulGrid(){
+    clearGrid(); gridEl.style.gridTemplateColumns='repeat(6,1fr)'; gridEl.style.gridTemplateRows='repeat(6,1fr)'; gridEl.style.gap='5px';
+    const blocks=generateMosaic(); totalCells=blocks.length;
+    const nums=shuffle(Array.from({length:totalCells},(_,i)=>i+1));
+    blocks.forEach((b,i)=>{ const c=document.createElement('div'); c.className='cell color-'+((i%8)+1); c.textContent=nums[i];
+      c.style.gridColumn=`${b.c+1} / span ${b.w}`; c.style.gridRow=`${b.r+1} / span ${b.h}`;
+      c.style.fontSize=Math.round(18*Math.sqrt(b.h*b.w))+'px'; c.style.animationDelay=(i*15)+'ms';
+      c.addEventListener('click',()=>handleClick(c,nums[i])); gridEl.appendChild(c); });
   }
 
-  function buildFontsGrid() {
-    clearGrid();
-    const size = currentNumericSize;
-    totalCells = size * size;
-    gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
-    gridEl.style.gap = '6px';
-    const fams = ['font-serif', 'font-mono', 'font-cursive', 'font-display', ''];
-    const weights = ['font-light', 'font-heavy', ''];
-    const styles = ['font-italic', ''];
-    const colors = ['#2b2b33', '#6b2d4a', '#1e3a5a', '#3d5a1e', '#6b4423', '#4a2d5a'];
-    const baseSizes = { 3: 36, 4: 28, 5: 22, 6: 18, 7: 15, 8: 13 };
-    const numbers = shuffle(Array.from({ length: totalCells }, (_, i) => i + 1));
-    numbers.forEach((num, idx) => {
-      const cell = document.createElement('div');
-      cell.className = 'cell';
-      const f = fams[Math.floor(Math.random() * fams.length)]; if (f) cell.classList.add(f);
-      const w = weights[Math.floor(Math.random() * weights.length)]; if (w) cell.classList.add(w);
-      const s = styles[Math.floor(Math.random() * styles.length)]; if (s) cell.classList.add(s);
-      cell.style.fontSize = Math.round((baseSizes[size] || 14) * (0.6 + Math.random() * 0.9)) + 'px';
-      cell.style.color = colors[Math.floor(Math.random() * colors.length)];
-      cell.textContent = num;
-      cell.style.animationDelay = (idx * 8) + 'ms';
-      cell.addEventListener('click', () => handleClick(cell, num));
-      gridEl.appendChild(cell);
-    });
+  function buildFontsGrid(){
+    clearGrid(); const size=currentNumericSize; totalCells=size*size;
+    gridEl.style.gridTemplateColumns=`repeat(${size},1fr)`; gridEl.style.gap='6px';
+    const fams=['font-serif','font-mono','font-cursive','font-display',''],weights=['font-light','font-heavy',''],styles=['font-italic',''];
+    const colors=['#2b2b33','#6b2d4a','#1e3a5a','#3d5a1e','#6b4423','#4a2d5a'];
+    const base={3:36,4:28,5:22,6:18,7:15,8:13}[size]||14;
+    const nums=shuffle(Array.from({length:totalCells},(_,i)=>i+1));
+    nums.forEach((n,i)=>{ const c=document.createElement('div'); c.className='cell';
+      const f=fams[Math.floor(Math.random()*fams.length)]; if(f)c.classList.add(f);
+      const w=weights[Math.floor(Math.random()*weights.length)]; if(w)c.classList.add(w);
+      const st=styles[Math.floor(Math.random()*styles.length)]; if(st)c.classList.add(st);
+      c.style.fontSize=Math.round(base*(.6+Math.random()*.9))+'px';
+      c.style.color=colors[Math.floor(Math.random()*colors.length)];
+      c.textContent=n; c.style.animationDelay=(i*8)+'ms'; c.addEventListener('click',()=>handleClick(c,n)); gridEl.appendChild(c); });
   }
 
-  function buildRadialGrid() {
-    clearGrid();
-    gridEl.style.display = 'none';
-    const { svgNS, svg } = makeSvg();
-    const cx = 250, cy = 250, N = 25;
-    const colors = ['#fde2e4','#e2f0cb','#bde0fe','#ffd6a5','#cdb4db','#ffc8dd','#a2d2ff','#d4e7c5','#f5e6cc','#e6e0f2','#ffd3b6','#d5aaff','#ffe0b2','#c8e6c9','#bbdefb'];
-    const rings = [
-      { count: 1, rInner: 0, rOuter: 55, fs: 28 },
-      { count: 8, rInner: 55, rOuter: 130, fs: 20 },
-      { count: 16, rInner: 130, rOuter: 220, fs: 16 }
-    ];
-    const numbers = shuffle(Array.from({ length: N }, (_, i) => i + 1));
-    let n = 0;
-    rings.forEach(ring => {
-      const step = 2 * Math.PI / ring.count;
-      for (let i = 0; i < ring.count; i++) {
-        const a = i * step - Math.PI / 2;
-        const rm = (ring.rInner + ring.rOuter) / 2;
-        const x = cx + rm * Math.cos(a), y = cy + rm * Math.sin(a);
+  function buildRadialGrid(){
+    clearGrid(); gridEl.style.display='none';
+    const {ns,s}=makeSvg(); const cx=250,cy=250,N=25;
+    const colors=['#fde2e4','#e2f0cb','#bde0fe','#ffd6a5','#cdb4db','#ffc8dd','#a2d2ff','#d4e7c5','#f5e6cc','#e6e0f2','#ffd3b6','#d5aaff','#ffe0b2','#c8e6c9','#bbdefb'];
+    const rings=[{count:1,rInner:0,rOuter:55,fs:28},{count:8,rInner:55,rOuter:130,fs:20},{count:16,rInner:130,rOuter:220,fs:16}];
+    const nums=shuffle(Array.from({length:N},(_,i)=>i+1)); let n=0;
+    rings.forEach(ring=>{ const step=2*Math.PI/ring.count;
+      for(let i=0;i<ring.count;i++){
+        const a=i*step-Math.PI/2,rm=(ring.rInner+ring.rOuter)/2,x=cx+rm*Math.cos(a),y=cy+rm*Math.sin(a);
         let shape;
-        if (ring.count === 1) {
-          shape = document.createElementNS(svgNS, 'circle');
-          shape.setAttribute('cx', cx); shape.setAttribute('cy', cy); shape.setAttribute('r', ring.rOuter);
-        } else {
-          const a1 = a - step / 2, a2 = a + step / 2;
-          const p = (r, ang) => [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
-          const [x1, y1] = p(ring.rInner, a1), [x2, y2] = p(ring.rOuter, a1);
-          const [x3, y3] = p(ring.rOuter, a2), [x4, y4] = p(ring.rInner, a2);
-          shape = document.createElementNS(svgNS, 'path');
-          shape.setAttribute('d', `M ${x1} ${y1} L ${x2} ${y2} A ${ring.rOuter} ${ring.rOuter} 0 0 1 ${x3} ${y3} L ${x4} ${y4} A ${ring.rInner} ${ring.rInner} 0 0 0 ${x1} ${y1} Z`);
+        if(ring.count===1){ shape=document.createElementNS(ns,'circle'); shape.setAttribute('cx',cx); shape.setAttribute('cy',cy); shape.setAttribute('r',ring.rOuter); }
+        else{
+          const a1=a-step/2,a2=a+step/2,p=(r,ang)=>[cx+r*Math.cos(ang),cy+r*Math.sin(ang)];
+          const [x1,y1]=p(ring.rInner,a1),[x2,y2]=p(ring.rOuter,a1),[x3,y3]=p(ring.rOuter,a2),[x4,y4]=p(ring.rInner,a2);
+          shape=document.createElementNS(ns,'path');
+          shape.setAttribute('d',`M ${x1} ${y1} L ${x2} ${y2} A ${ring.rOuter} ${ring.rOuter} 0 0 1 ${x3} ${y3} L ${x4} ${y4} A ${ring.rInner} ${ring.rInner} 0 0 0 ${x1} ${y1} Z`);
         }
-        shape.setAttribute('fill', colors[n % colors.length]);
-        shape.setAttribute('stroke', '#2b2b33'); shape.setAttribute('stroke-width', '1.5');
-        const g = document.createElementNS(svgNS, 'g');
-        g.classList.add('shape');
-        g.style.animationDelay = (n * 15) + 'ms';
-        g.appendChild(shape);
-        const t = document.createElementNS(svgNS, 'text');
-        t.setAttribute('x', x); t.setAttribute('y', y + 1);
-        t.setAttribute('class', 'shape-text'); t.setAttribute('font-size', ring.fs);
-        t.setAttribute('fill', '#2b2b33'); t.textContent = numbers[n];
-        g.appendChild(t);
-        const num = numbers[n];
-        g.addEventListener('click', () => handleShapeClick(g, num));
-        svg.appendChild(g);
-        n++;
-      }
-    });
-    finishSvgBoard(svg, N);
+        shape.setAttribute('fill',colors[n%colors.length]); shape.setAttribute('stroke','#2b2b33'); shape.setAttribute('stroke-width','1.5');
+        const g=document.createElementNS(ns,'g'); g.classList.add('shape'); g.style.animationDelay=(n*15)+'ms'; g.appendChild(shape);
+        const t=document.createElementNS(ns,'text'); t.setAttribute('x',x); t.setAttribute('y',y+1);
+        t.setAttribute('class','shape-text'); t.setAttribute('font-size',ring.fs); t.setAttribute('fill','#2b2b33'); t.textContent=nums[n];
+        g.appendChild(t); const num=nums[n]; g.addEventListener('click',()=>handleShapeClick(g,num)); s.appendChild(g); n++;
+      } });
+    finishSvgBoard(s,N);
   }
 
-  function buildPhotoBoard(spots, extraClass) {
-    clearGrid();
-    gridEl.style.display = 'none';
-
-    const wrapper = document.createElement('div');
-    wrapper.className = 'svg-grid photo-board' + (extraClass ? ' ' + extraClass : '');
-
-    const img = document.createElement('div');
-    img.className = 'board-img';
-    wrapper.appendChild(img);
-
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('viewBox', '0 0 1024 708');
-    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-
-    const N = spots.length;
-    const numbers = shuffle(Array.from({ length: N }, (_, i) => i + 1));
-
-    spots.forEach((spot, i) => {
-      const num = numbers[i];
-      const g = document.createElementNS(svgNS, 'g');
-      g.classList.add('shape');
-      g.style.animationDelay = (i * 10) + 'ms';
-
-      const hit = document.createElementNS(svgNS, 'circle');
-      hit.setAttribute('class', 'hit');
-      hit.setAttribute('cx', spot.x);
-      hit.setAttribute('cy', spot.y);
-      hit.setAttribute('r', Math.max(12, spot.s * 0.6));
-      g.appendChild(hit);
-
-      const t = document.createElementNS(svgNS, 'text');
-      t.setAttribute('x', spot.x);
-      t.setAttribute('y', spot.y + 2);
-      t.setAttribute('class', 'shape-text');
-      t.setAttribute('font-size', spot.s);
-      t.textContent = num;
-      g.appendChild(t);
-
-      g.addEventListener('click', () => handleShapeClick(g, num));
-      svg.appendChild(g);
+  function buildPhotoBoard(spots,extraClass){
+    clearGrid(); gridEl.style.display='none';
+    const wrapper=document.createElement('div'); wrapper.className='svg-grid photo-board'+(extraClass?' '+extraClass:'');
+    const img=document.createElement('div'); img.className='board-img'; wrapper.appendChild(img);
+    const ns='http://www.w3.org/2000/svg'; const svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 1024 708'); svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+    const N=spots.length; const nums=shuffle(Array.from({length:N},(_,i)=>i+1));
+    spots.forEach((sp,i)=>{
+      const num=nums[i]; const g=document.createElementNS(ns,'g'); g.classList.add('shape'); g.style.animationDelay=(i*10)+'ms';
+      const hit=document.createElementNS(ns,'circle'); hit.setAttribute('class','hit');
+      hit.setAttribute('cx',sp.x); hit.setAttribute('cy',sp.y); hit.setAttribute('r',Math.max(12,sp.s*.6)); g.appendChild(hit);
+      const t=document.createElementNS(ns,'text'); t.setAttribute('x',sp.x); t.setAttribute('y',sp.y+2);
+      t.setAttribute('class','shape-text'); t.setAttribute('font-size',sp.s); t.textContent=num; g.appendChild(t);
+      g.addEventListener('click',()=>handleShapeClick(g,num)); svg.appendChild(g);
     });
+    wrapper.appendChild(svg); gridContainer.appendChild(wrapper); totalCells=N;
+  }
+  function buildStarGrid(){ buildPhotoBoard(STAR_SPOTS,''); }
+  function buildMixGrid(){ buildPhotoBoard(MIX_SPOTS,'mix-board'); }
 
-    wrapper.appendChild(svg);
-    gridContainer.appendChild(wrapper);
-    totalCells = N;
+  function buildColorNumGrid(){
+    clearGrid(); const size=currentNumericSize; totalCells=size*size;
+    gridEl.style.gridTemplateColumns=`repeat(${size},1fr)`; gridEl.style.gap='2px';
+    const fs={3:42,4:34,5:28,6:24,7:20,8:17}[size]||14;
+    const nc=['#d94040','#e6a817','#2d8a4e','#1a5fb4','#c45a1a'];
+    const nums=shuffle(Array.from({length:totalCells},(_,i)=>i+1));
+    nums.forEach((n,i)=>{ const c=document.createElement('div'); c.className='cell borderless'; c.textContent=n;
+      c.style.fontSize=fs+'px'; c.style.color=nc[i%nc.length]; c.style.fontWeight='700';
+      c.style.animationDelay=(i*8)+'ms'; c.addEventListener('click',()=>handleClick(c,n)); gridEl.appendChild(c); });
   }
 
-  function buildStarGrid() { buildPhotoBoard(STAR_SPOTS, ''); }
-  function buildMixGrid()  { buildPhotoBoard(MIX_SPOTS, 'mix-board'); }
-
-  function buildColorNumGrid() {
-    clearGrid();
-    const size = currentNumericSize;
-    totalCells = size * size;
-    gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
-    gridEl.style.gap = '2px';
-    const fontSizes = { 3: 42, 4: 34, 5: 28, 6: 24, 7: 20, 8: 17 };
-    const numColors = ['#d94040', '#e6a817', '#2d8a4e', '#1a5fb4', '#c45a1a'];
-    const numbers = shuffle(Array.from({ length: totalCells }, (_, i) => i + 1));
-    numbers.forEach((num, idx) => {
-      const cell = document.createElement('div');
-      cell.className = 'cell borderless';
-      cell.textContent = num;
-      cell.style.fontSize = (fontSizes[size] || 14) + 'px';
-      cell.style.color = numColors[idx % numColors.length];
-      cell.style.fontWeight = '700';
-      cell.style.animationDelay = (idx * 8) + 'ms';
-      cell.addEventListener('click', () => handleClick(cell, num));
-      gridEl.appendChild(cell);
-    });
-  }
-
-  function buildGrid() {
-    if (currentSize === 'mosaic') buildMosaicGrid();
-    else if (currentSize === 'triangles') buildTrianglesGrid();
-    else if (currentSize === 'circles') buildCirclesGrid();
-    else if (currentSize === 'borderless') buildBorderlessGrid();
-    else if (currentSize === 'colorful') buildColorfulGrid();
-    else if (currentSize === 'fonts') buildFontsGrid();
-    else if (currentSize === 'radial') buildRadialGrid();
-    else if (currentSize === 'star') buildStarGrid();
-    else if (currentSize === 'colornum') buildColorNumGrid();
-    else if (currentSize === 'mix') buildMixGrid();
+  function buildGrid(){
+    if(currentSize==='mosaic')buildMosaicGrid();
+    else if(currentSize==='triangles')buildTrianglesGrid();
+    else if(currentSize==='circles')buildCirclesGrid();
+    else if(currentSize==='borderless')buildBorderlessGrid();
+    else if(currentSize==='colorful')buildColorfulGrid();
+    else if(currentSize==='fonts')buildFontsGrid();
+    else if(currentSize==='radial')buildRadialGrid();
+    else if(currentSize==='star')buildStarGrid();
+    else if(currentSize==='colornum')buildColorNumGrid();
+    else if(currentSize==='mix')buildMixGrid();
     else buildNormalGrid();
   }
 
-  function handleClick(cell, num) {
-    if (!running || cell.classList.contains('done')) return;
-    if (num === currentTarget) {
-      cell.classList.add('done', 'correct-flash');
-      currentTarget++;
-      updateStatus();
-      playTone(660, 0.05);
-      if (currentTarget > totalCells) finish();
-    } else {
-      cell.classList.remove('wrong');
-      void cell.offsetWidth;
-      cell.classList.add('wrong');
-      playTone(180, 0.12, 'sawtooth');
-      setTimeout(() => cell.classList.remove('wrong'), 400);
-    }
+  function handleClick(cell,num){
+    if(!running||cell.classList.contains('done'))return;
+    if(num===currentTarget){ cell.classList.add('done','correct-flash'); currentTarget++; updateStatus(); playTone(660,.05); if(currentTarget>totalCells)finish(); }
+    else{ cell.classList.remove('wrong'); void cell.offsetWidth; cell.classList.add('wrong'); playTone(180,.12,'sawtooth'); setTimeout(()=>cell.classList.remove('wrong'),400); }
   }
-
-  function handleShapeClick(g, num) {
-    if (!running || g.classList.contains('done')) return;
-    if (num === currentTarget) {
-      g.classList.add('done');
-      currentTarget++;
-      updateStatus();
-      playTone(660, 0.05);
-      if (currentTarget > totalCells) finish();
-    } else {
-      const orig = g.getAttribute('transform') || '';
-      g.setAttribute('transform', `${orig} translate(-5, 0)`);
-      setTimeout(() => {
-        g.setAttribute('transform', `${orig} translate(5, 0)`);
-        setTimeout(() => g.setAttribute('transform', orig), 100);
-      }, 100);
-      playTone(180, 0.12, 'sawtooth');
-    }
+  function handleShapeClick(g,num){
+    if(!running||g.classList.contains('done'))return;
+    if(num===currentTarget){ g.classList.add('done'); currentTarget++; updateStatus(); playTone(660,.05); if(currentTarget>totalCells)finish(); }
+    else{ const o=g.getAttribute('transform')||''; g.setAttribute('transform',`${o} translate(-5,0)`);
+      setTimeout(()=>{ g.setAttribute('transform',`${o} translate(5,0)`); setTimeout(()=>g.setAttribute('transform',o),100); },100);
+      playTone(180,.12,'sawtooth'); }
   }
+  function updateStatus(){ targetEl.textContent=currentTarget>totalCells?'✓':currentTarget; progressEl.textContent=`${currentTarget-1} / ${totalCells}`; }
+  function startTimer(){ startTime=performance.now(); running=true; clearInterval(timerInterval);
+    timerInterval=setInterval(()=>{ timerEl.textContent=formatTime((performance.now()-startTime)/1000); },50); }
+  function stopTimer(){ running=false; clearInterval(timerInterval); }
 
-  function updateStatus() {
-    targetEl.textContent = currentTarget > totalCells ? '✓' : currentTarget;
-    progressEl.textContent = `${currentTarget - 1} / ${totalCells}`;
-  }
-
-  function startTimer() {
-    startTime = performance.now();
-    running = true;
-    clearInterval(timerInterval);
-    timerInterval = setInterval(() => {
-      timerEl.textContent = formatTime((performance.now() - startTime) / 1000);
-    }, 50);
-  }
-  function stopTimer() { running = false; clearInterval(timerInterval); }
-
-  function finish() {
-    stopTimer();
-    const elapsed = (performance.now() - startTime) / 1000;
-    timerEl.textContent = formatTime(elapsed);
-    const prev = records[currentSize];
-    const isNew = !prev || elapsed < prev;
-    if (isNew) { records[currentSize] = elapsed; saveRecords(); renderRecords(); }
-    modalTitle.textContent = isNew ? 'Новый рекорд!' : 'Отлично!';
-    modalTime.textContent = formatTime(elapsed);
-    modalRecord.style.display = isNew ? 'inline-block' : 'none';
-    modalText.textContent = SECRET_MODES.includes(currentSize)
-      ? `${SECRET_NAMES[currentSize]} — уровень пройден!`
-      : `Таблица ${currentSize}×${currentSize} пройдена`;
+  function finish(){
+    stopTimer(); const el=(performance.now()-startTime)/1000; timerEl.textContent=formatTime(el);
+    const prev=records[currentSize]; const isNew=!prev||el<prev;
+    if(isNew){ records[currentSize]=el; saveRecords(); renderRecords(); }
+    modalTitle.textContent=isNew?'Новый рекорд!':'Отлично!'; modalTime.textContent=formatTime(el);
+    modalRecord.style.display=isNew?'inline-block':'none';
+    modalText.textContent=SECRET_MODES.includes(currentSize)?`${SECRET_NAMES[currentSize]} — уровень пройден!`:`Таблица ${currentSize}×${currentSize} пройдена`;
     overlay.classList.add('show');
-    playTone(523, 0.1);
-    setTimeout(() => playTone(659, 0.1), 100);
-    setTimeout(() => playTone(784, 0.15), 200);
+    playTone(523,.1); setTimeout(()=>playTone(659,.1),100); setTimeout(()=>playTone(784,.15),200);
   }
+  function startGame(){ stopTimer(); currentTarget=1; timerEl.textContent='0.00'; buildGrid(); updateStatus(); setTimeout(()=>startTimer(),400); overlay.classList.remove('show'); }
+  function resetRecords(){ if(!confirm('Сбросить все рекорды?'))return; records={}; saveRecords(); renderRecords(); }
 
-  function startGame() {
-    stopTimer();
-    currentTarget = 1;
-    timerEl.textContent = '0.00';
-    buildGrid();
-    updateStatus();
-    setTimeout(() => startTimer(), 400);
-    overlay.classList.remove('show');
+  let audioCtx=null;
+  function playTone(freq,dur,type='sine'){
+    if(!soundOn)return;
+    try{ if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended')audioCtx.resume();
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type=type; o.frequency.value=freq;
+      g.gain.setValueAtTime(.08,audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);
+      o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+dur);
+    }catch(e){}
   }
+  window.schultePlayTone=playTone;
 
-  function resetRecords() {
-    if (!confirm('Сбросить все рекорды?')) return;
-    records = {};
-    saveRecords();
-    renderRecords();
-  }
+  soundBtn.addEventListener('click',()=>{ soundOn=!soundOn; soundBtn.textContent=soundOn?'Звук: вкл':'Звук: выкл';
+    soundBtn.classList.toggle('muted',!soundOn); if(soundOn)playTone(660,.06); });
 
-  let audioCtx = null;
-  function playTone(freq, duration, type = 'sine') {
-    if (!soundOn) return;
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type; osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + duration);
-    } catch(e) {}
-  }
-  window.schultePlayTone = playTone;
+  sizeGroup.addEventListener('click',(e)=>{ const b=e.target.closest('.size-btn'); if(!b)return;
+    sizeGroup.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+    const v=b.dataset.size; if(SECRET_MODES.includes(v))currentSize=v; else { currentNumericSize=parseInt(v,10); currentSize=currentNumericSize; }
+    startGame(); });
 
-  soundBtn.addEventListener('click', () => {
-    soundOn = !soundOn;
-    soundBtn.textContent = soundOn ? 'Звук: вкл' : 'Звук: выкл';
-    soundBtn.classList.toggle('muted', !soundOn);
-    if (soundOn) playTone(660, 0.06);
-  });
+  startBtn.addEventListener('click',startGame);
+  resetBtn.addEventListener('click',resetRecords);
+  modalRestart.addEventListener('click',startGame);
+  modalClose.addEventListener('click',()=>overlay.classList.remove('show'));
+  overlay.addEventListener('click',(e)=>{ if(e.target===overlay)overlay.classList.remove('show'); });
 
-  sizeGroup.addEventListener('click', (e) => {
-    const btn = e.target.closest('.size-btn');
-    if (!btn) return;
-    sizeGroup.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const v = btn.dataset.size;
-    if (SECRET_MODES.includes(v)) currentSize = v;
-    else { currentNumericSize = parseInt(v, 10); currentSize = currentNumericSize; }
-    startGame();
-  });
-
-  startBtn.addEventListener('click', startGame);
-  resetBtn.addEventListener('click', resetRecords);
-  modalRestart.addEventListener('click', startGame);
-  modalClose.addEventListener('click', () => overlay.classList.remove('show'));
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('show'); });
-
-  renderRecords();
-  startGame();
+  renderRecords(); startGame();
 })();
 </script>
 
 <script>
-/* ===== СНЕЖНЫЙ СЛОЙ: падение за игрой и перед игрой, клик = взрыв ===== */
 (function() {
-  const backCanvas = document.getElementById('snowBack');
-  const frontCanvas = document.getElementById('snowFront');
-  const overlay = document.getElementById('overlay');
-  if (!backCanvas || !frontCanvas) return;
-  const bctx = backCanvas.getContext('2d');
-  const fctx = frontCanvas.getContext('2d');
-  if (!bctx || !fctx) return;
+  const backCanvas=document.getElementById('snowBack'), frontCanvas=document.getElementById('snowFront'), overlay=document.getElementById('overlay');
+  if(!backCanvas||!frontCanvas)return;
+  const bctx=backCanvas.getContext('2d'), fctx=frontCanvas.getContext('2d');
+  if(!bctx||!fctx)return;
+  const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR=Math.min(window.devicePixelRatio||1,2);
+  let W=0,H=0,flakes=[],bursts=[],pointer={x:-9999,y:-9999,active:false},hoverFlake=null,rafId=null,lastTime=0,windPhase=Math.random()*100;
+  const SHARD_COLORS=['#ffffff','#eaf6ff','#d8e4dd','#e6e0f2','#bde0fe'];
 
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
-  let W = 0, H = 0;
-  let flakes = [];
-  let bursts = [];
-  let pointer = { x: -9999, y: -9999, active: false };
-  let hoverFlake = null;
-  let rafId = null;
-  let lastTime = 0;
-  let windPhase = Math.random() * 100;
+  function crystalSprite(px){ const c=document.createElement('canvas'); c.width=px*2;c.height=px*2; const g=c.getContext('2d');
+    g.translate(px,px); g.strokeStyle='rgba(255,255,255,0.95)'; g.lineWidth=Math.max(1,px*.11); g.lineCap='round';
+    for(let i=0;i<6;i++){ g.save(); g.rotate(i*Math.PI/3); g.beginPath();
+      g.moveTo(0,0);g.lineTo(0,-px*.92); g.moveTo(0,-px*.42);g.lineTo(px*.3,-px*.66); g.moveTo(0,-px*.42);g.lineTo(-px*.3,-px*.66);
+      g.moveTo(0,-px*.7);g.lineTo(px*.2,-px*.88); g.moveTo(0,-px*.7);g.lineTo(-px*.2,-px*.88); g.stroke(); g.restore(); }
+    g.fillStyle='rgba(255,255,255,0.95)'; g.beginPath(); g.arc(0,0,px*.16,0,Math.PI*2); g.fill(); return c; }
+  function dotSprite(px){ const c=document.createElement('canvas'); c.width=px*2;c.height=px*2; const g=c.getContext('2d');
+    const gr=g.createRadialGradient(px,px,0,px,px,px); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.5,'rgba(255,255,255,0.85)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle=gr; g.beginPath(); g.arc(px,px,px,0,Math.PI*2); g.fill(); return c; }
+  const SPRITES={crystalL:crystalSprite(28),crystalM:crystalSprite(18),dot:dotSprite(16)};
 
-  const SHARD_COLORS = ['#ffffff', '#eaf6ff', '#d8e4dd', '#e6e0f2', '#bde0fe'];
+  function resize(){ W=window.innerWidth;H=window.innerHeight;
+    [backCanvas,frontCanvas].forEach(cv=>{cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';});
+    bctx.setTransform(DPR,0,0,DPR,0,0); fctx.setTransform(DPR,0,0,DPR,0,0); seed(); }
+  function makeFlake(layer,anywhere){ const isF=layer==='front'; const r=isF?(3+Math.random()*4):(1.6+Math.random()*4.6);
+    const crystal=isF?Math.random()<.8:Math.random()<.42;
+    return {layer,x:Math.random()*W,y:anywhere?Math.random()*H:-20-Math.random()*60,r,
+      vy:(isF?26:16)+Math.random()*(isF?30:26),vx:(Math.random()-.5)*12,rot:Math.random()*Math.PI*2,vr:(Math.random()-.5)*1.4,
+      sway:8+Math.random()*18,swayPhase:Math.random()*Math.PI*2,swaySpeed:.5+Math.random()*.9,
+      alpha:isF?(.5+Math.random()*.35):(.35+Math.random()*.5),
+      sprite:crystal?(r>4?SPRITES.crystalL:SPRITES.crystalM):SPRITES.dot,crystal}; }
+  function seed(){ const area=W*H,ms=reduceMotion?.45:1;
+    const bc=Math.round(Math.min(120,Math.max(40,area/15000))*ms), fc=Math.round(Math.min(20,Math.max(8,area/60000))*ms);
+    flakes=[]; for(let i=0;i<bc;i++)flakes.push(makeFlake('back',true)); for(let i=0;i<fc;i++)flakes.push(makeFlake('front',true)); bursts=[]; }
 
-  function crystalSprite(px) {
-    const c = document.createElement('canvas');
-    c.width = px * 2; c.height = px * 2;
-    const g = c.getContext('2d');
-    g.translate(px, px);
-    g.strokeStyle = 'rgba(255,255,255,0.95)';
-    g.lineWidth = Math.max(1, px * 0.11);
-    g.lineCap = 'round';
-    for (let i = 0; i < 6; i++) {
-      g.save();
-      g.rotate(i * Math.PI / 3);
-      g.beginPath();
-      g.moveTo(0, 0); g.lineTo(0, -px * 0.92);
-      g.moveTo(0, -px * 0.42); g.lineTo(px * 0.3, -px * 0.66);
-      g.moveTo(0, -px * 0.42); g.lineTo(-px * 0.3, -px * 0.66);
-      g.moveTo(0, -px * 0.7); g.lineTo(px * 0.2, -px * 0.88);
-      g.moveTo(0, -px * 0.7); g.lineTo(-px * 0.2, -px * 0.88);
-      g.stroke();
-      g.restore();
-    }
-    g.fillStyle = 'rgba(255,255,255,0.95)';
-    g.beginPath(); g.arc(0, 0, px * 0.16, 0, Math.PI * 2); g.fill();
-    return c;
-  }
+  function popFlake(f){ const idx=flakes.indexOf(f); if(idx===-1)return; flakes.splice(idx,1);
+    const parts=[],n=12+Math.floor(Math.random()*6);
+    for(let i=0;i<n;i++){ const a=(i/n)*Math.PI*2+Math.random()*.5,sp=60+Math.random()*150;
+      parts.push({x:f.x,y:f.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-30,life:.55+Math.random()*.4,age:0,len:2+Math.random()*4,rot:Math.random()*Math.PI,vr:(Math.random()-.5)*10,color:SHARD_COLORS[Math.floor(Math.random()*SHARD_COLORS.length)]}); }
+    bursts.push({layer:f.layer,x:f.x,y:f.y,ringLife:.4,age:0,parts});
+    flakes.push(makeFlake(f.layer,false));
+    if(window.schultePlayTone){ window.schultePlayTone(1500+Math.random()*500,.06,'triangle'); setTimeout(()=>window.schultePlayTone&&window.schultePlayTone(900,.05,'sine'),40); } }
 
-  function dotSprite(px) {
-    const c = document.createElement('canvas');
-    c.width = px * 2; c.height = px * 2;
-    const g = c.getContext('2d');
-    const grad = g.createRadialGradient(px, px, 0, px, px, px);
-    grad.addColorStop(0, 'rgba(255,255,255,1)');
-    grad.addColorStop(0.5, 'rgba(255,255,255,0.85)');
-    grad.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = grad;
-    g.beginPath(); g.arc(px, px, px, 0, Math.PI * 2); g.fill();
-    return c;
-  }
+  function hitTest(x,y){
+    for(let i=flakes.length-1;i>=0;i--){const f=flakes[i]; if(f.layer!=='front')continue; if(Math.hypot(x-f.x,y-f.y)<=f.r+8)return f;}
+    for(let i=flakes.length-1;i>=0;i--){const f=flakes[i]; if(f.layer!=='back')continue; if(Math.hypot(x-f.x,y-f.y)<=f.r+8)return f;}
+    return null; }
+  function onPointerDown(e){ if(overlay&&overlay.classList.contains('show'))return; const f=hitTest(e.clientX,e.clientY); if(f)popFlake(f); }
+  function onPointerMove(e){ pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true; }
+  function onPointerLeave(){ pointer.active=false;pointer.x=-9999;pointer.y=-9999; }
 
-  const SPRITES = {
-    crystalL: crystalSprite(28),
-    crystalM: crystalSprite(18),
-    dot: dotSprite(16)
-  };
+  function drawFlake(ctx,f,hov){ ctx.save(); ctx.translate(f.x,f.y); ctx.globalAlpha=f.alpha;
+    if(f.crystal){ ctx.rotate(f.rot); const s=f.r*2.4; ctx.drawImage(f.sprite,-s/2,-s/2,s,s); }
+    else { const s=f.r*2.6; ctx.drawImage(f.sprite,-s/2,-s/2,s,s); }
+    if(hov){ ctx.globalAlpha=.9; ctx.strokeStyle='rgba(234,246,255,0.95)'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(0,0,f.r+6,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha=.35; ctx.fillStyle='#eaf6ff'; ctx.beginPath(); ctx.arc(0,0,f.r+6,0,Math.PI*2); ctx.fill(); }
+    ctx.restore(); }
+  function drawBurst(ctx,b){ const t=b.age/b.ringLife;
+    if(t<1){ ctx.save(); ctx.globalAlpha=(1-t)*.8; ctx.strokeStyle='#eaf6ff'; ctx.lineWidth=2*(1-t)+.5; ctx.beginPath(); ctx.arc(b.x,b.y,4+t*26,0,Math.PI*2); ctx.stroke(); ctx.restore(); }
+    for(const p of b.parts){ const k=1-p.age/p.life; if(k<=0)continue;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.globalAlpha=k; ctx.fillStyle=p.color; ctx.fillRect(-p.len/2,-.9,p.len,1.8); ctx.restore(); } }
 
-  function resize() {
-    W = window.innerWidth;
-    H = window.innerHeight;
-    [backCanvas, frontCanvas].forEach(cv => {
-      cv.width = Math.round(W * DPR);
-      cv.height = Math.round(H * DPR);
-      cv.style.width = W + 'px';
-      cv.style.height = H + 'px';
-    });
-    bctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    seed();
-  }
+  function step(dt){ windPhase+=dt*.25; const wind=Math.sin(windPhase)*10;
+    hoverFlake=pointer.active?hitTest(pointer.x,pointer.y):null;
+    document.body.classList.toggle('snow-hover',!!hoverFlake);
+    for(const f of flakes){ f.swayPhase+=dt*f.swaySpeed; f.y+=f.vy*dt*(reduceMotion?.5:1);
+      f.x+=(f.vx+wind+Math.cos(f.swayPhase)*f.sway*.4)*dt; f.rot+=f.vr*dt;
+      if(f.y>H+24){f.y=-20-Math.random()*40;f.x=Math.random()*W;}
+      if(f.x<-30)f.x=W+20; if(f.x>W+30)f.x=-20; }
+    for(let i=bursts.length-1;i>=0;i--){ const b=bursts[i]; b.age+=dt;
+      for(const p of b.parts){ p.age+=dt; p.vy+=220*dt; p.vx*=(1-1.6*dt); p.x+=p.vx*dt; p.y+=p.vy*dt; p.rot+=p.vr*dt; }
+      if(b.age>b.ringLife&&b.parts.every(p=>p.age>=p.life))bursts.splice(i,1); }
+    bctx.clearRect(0,0,W,H); fctx.clearRect(0,0,W,H);
+    for(const f of flakes)if(f.layer==='back')drawFlake(bctx,f,f===hoverFlake);
+    for(const b of bursts)if(b.layer==='back')drawBurst(bctx,b);
+    for(const f of flakes)if(f.layer==='front')drawFlake(fctx,f,f===hoverFlake);
+    for(const b of bursts)if(b.layer==='front')drawBurst(fctx,b); }
 
-  function makeFlake(layer, anywhere) {
-    const isFront = layer === 'front';
-    const r = isFront ? (3 + Math.random() * 4) : (1.6 + Math.random() * 4.6);
-    const crystal = isFront ? Math.random() < 0.8 : Math.random() < 0.42;
-    return {
-      layer,
-      x: Math.random() * W,
-      y: anywhere ? Math.random() * H : -20 - Math.random() * 60,
-      r,
-      vy: (isFront ? 26 : 16) + Math.random() * (isFront ? 30 : 26),
-      vx: (Math.random() - 0.5) * 12,
-      rot: Math.random() * Math.PI * 2,
-      vr: (Math.random() - 0.5) * 1.4,
-      sway: 8 + Math.random() * 18,
-      swayPhase: Math.random() * Math.PI * 2,
-      swaySpeed: 0.5 + Math.random() * 0.9,
-      alpha: isFront ? (0.5 + Math.random() * 0.35) : (0.35 + Math.random() * 0.5),
-      sprite: crystal ? (r > 4 ? SPRITES.crystalL : SPRITES.crystalM) : SPRITES.dot,
-      crystal
-    };
-  }
+  function loop(now){ rafId=requestAnimationFrame(loop); if(!lastTime)lastTime=now; let dt=(now-lastTime)/1000; lastTime=now; if(dt>.05)dt=.05; step(dt); }
+  function start(){ if(rafId===null){lastTime=0;rafId=requestAnimationFrame(loop);} }
+  function stop(){ if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;} }
 
-  function seed() {
-    const area = W * H;
-    const motionScale = reduceMotion ? 0.45 : 1;
-    const backCount = Math.round(Math.min(120, Math.max(40, area / 15000)) * motionScale);
-    const frontCount = Math.round(Math.min(20, Math.max(8, area / 60000)) * motionScale);
-    flakes = [];
-    for (let i = 0; i < backCount; i++) flakes.push(makeFlake('back', true));
-    for (let i = 0; i < frontCount; i++) flakes.push(makeFlake('front', true));
-    bursts = [];
-  }
-
-  function popFlake(f) {
-    const idx = flakes.indexOf(f);
-    if (idx === -1) return;
-    flakes.splice(idx, 1);
-    const parts = [];
-    const n = 12 + Math.floor(Math.random() * 6);
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2 + Math.random() * 0.5;
-      const sp = 60 + Math.random() * 150;
-      parts.push({
-        x: f.x, y: f.y,
-        vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp - 30,
-        life: 0.55 + Math.random() * 0.4,
-        age: 0,
-        len: 2 + Math.random() * 4,
-        rot: Math.random() * Math.PI,
-        vr: (Math.random() - 0.5) * 10,
-        color: SHARD_COLORS[Math.floor(Math.random() * SHARD_COLORS.length)]
-      });
-    }
-    bursts.push({ layer: f.layer, x: f.x, y: f.y, ring: 0, ringLife: 0.4, age: 0, parts });
-    flakes.push(makeFlake(f.layer, false));
-    if (window.schultePlayTone) {
-      window.schultePlayTone(1500 + Math.random() * 500, 0.06, 'triangle');
-      setTimeout(() => window.schultePlayTone && window.schultePlayTone(900, 0.05, 'sine'), 40);
-    }
-  }
-
-  function hitTest(x, y) {
-    for (let i = flakes.length - 1; i >= 0; i--) {
-      const f = flakes[i];
-      if (f.layer !== 'front') continue;
-      if (Math.hypot(x - f.x, y - f.y) <= f.r + 8) return f;
-    }
-    for (let i = flakes.length - 1; i >= 0; i--) {
-      const f = flakes[i];
-      if (f.layer !== 'back') continue;
-      if (Math.hypot(x - f.x, y - f.y) <= f.r + 8) return f;
-    }
-    return null;
-  }
-
-  function onPointerDown(e) {
-    if (overlay && overlay.classList.contains('show')) return;
-    const x = e.clientX, y = e.clientY;
-    const f = hitTest(x, y);
-    if (f) popFlake(f);
-  }
-
-  function onPointerMove(e) {
-    pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
-  }
-  function onPointerLeave() { pointer.active = false; pointer.x = -9999; pointer.y = -9999; }
-
-  function drawFlake(ctx, f, hovered) {
-    ctx.save();
-    ctx.translate(f.x, f.y);
-    ctx.globalAlpha = f.alpha;
-    if (f.crystal) {
-      ctx.rotate(f.rot);
-      const s = f.r * 2.4;
-      ctx.drawImage(f.sprite, -s / 2, -s / 2, s, s);
-    } else {
-      const s = f.r * 2.6;
-      ctx.drawImage(f.sprite, -s / 2, -s / 2, s, s);
-    }
-    if (hovered) {
-      ctx.globalAlpha = 0.9;
-      ctx.strokeStyle = 'rgba(234,246,255,0.95)';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.arc(0, 0, f.r + 6, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.globalAlpha = 0.35;
-      ctx.fillStyle = '#eaf6ff';
-      ctx.beginPath();
-      ctx.arc(0, 0, f.r + 6, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  function drawBurst(ctx, b) {
-    const t = b.age / b.ringLife;
-    if (t < 1) {
-      ctx.save();
-      ctx.globalAlpha = (1 - t) * 0.8;
-      ctx.strokeStyle = '#eaf6ff';
-      ctx.lineWidth = 2 * (1 - t) + 0.5;
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, 4 + t * 26, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
-    for (const p of b.parts) {
-      const k = 1 - p.age / p.life;
-      if (k <= 0) continue;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.globalAlpha = k;
-      ctx.fillStyle = p.color;
-      ctx.fillRect(-p.len / 2, -0.9, p.len, 1.8);
-      ctx.restore();
-    }
-  }
-
-  function step(dt, time) {
-    windPhase += dt * 0.25;
-    const wind = Math.sin(windPhase) * 10;
-
-    hoverFlake = pointer.active ? hitTest(pointer.x, pointer.y) : null;
-    document.body.classList.toggle('snow-hover', !!hoverFlake);
-
-    for (const f of flakes) {
-      f.swayPhase += dt * f.swaySpeed;
-      f.y += f.vy * dt * (reduceMotion ? 0.5 : 1);
-      f.x += (f.vx + wind + Math.cos(f.swayPhase) * f.sway * 0.4) * dt;
-      f.rot += f.vr * dt;
-      if (f.y > H + 24) {
-        f.y = -20 - Math.random() * 40;
-        f.x = Math.random() * W;
-      }
-      if (f.x < -30) f.x = W + 20;
-      if (f.x > W + 30) f.x = -20;
-    }
-
-    for (let i = bursts.length - 1; i >= 0; i--) {
-      const b = bursts[i];
-      b.age += dt;
-      for (const p of b.parts) {
-        p.age += dt;
-        p.vy += 220 * dt;
-        p.vx *= (1 - 1.6 * dt);
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.rot += p.vr * dt;
-      }
-      if (b.age > b.ringLife && b.parts.every(p => p.age >= p.life)) bursts.splice(i, 1);
-    }
-
-    bctx.clearRect(0, 0, W, H);
-    fctx.clearRect(0, 0, W, H);
-    for (const f of flakes) {
-      if (f.layer === 'back') drawFlake(bctx, f, f === hoverFlake);
-    }
-    for (const b of bursts) if (b.layer === 'back') drawBurst(bctx, b);
-    for (const f of flakes) {
-      if (f.layer === 'front') drawFlake(fctx, f, f === hoverFlake);
-    }
-    for (const b of bursts) if (b.layer === 'front') drawBurst(fctx, b);
-  }
-
-  function loop(now) {
-    rafId = requestAnimationFrame(loop);
-    if (!lastTime) lastTime = now;
-    let dt = (now - lastTime) / 1000;
-    lastTime = now;
-    if (dt > 0.05) dt = 0.05;
-    step(dt, now / 1000);
-  }
-
-  function start() {
-    if (rafId === null) {
-      lastTime = 0;
-      rafId = requestAnimationFrame(loop);
-    }
-  }
-  function stop() {
-    if (rafId !== null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-  }
-
-  window.addEventListener('resize', resize, { passive: true });
-  window.addEventListener('orientationchange', resize, { passive: true });
-  window.addEventListener('pointerdown', onPointerDown, true);
-  window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('pointerleave', onPointerLeave, { passive: true });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stop(); else start();
-  });
-
-  resize();
-  start();
+  window.addEventListener('resize',resize,{passive:true});
+  window.addEventListener('orientationchange',resize,{passive:true});
+  window.addEventListener('pointerdown',onPointerDown,true);
+  window.addEventListener('pointermove',onPointerMove,{passive:true});
+  window.addEventListener('pointerleave',onPointerLeave,{passive:true});
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden)stop(); else start(); });
+  resize(); start();
 })();
 </script>
 </body>
